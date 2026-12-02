@@ -474,7 +474,6 @@ function initPartnerForm() {
         const ok = checkForm(form, [
             ['company', () => r.company, T.errCompany],
             ['email', () => validEmail(r.email), T.errEmail],
-            ['consent', () => form.elements.consent.checked, T.errConsent],
         ]);
         if (!ok) return;
         const blank = v => v || T.notGiven;

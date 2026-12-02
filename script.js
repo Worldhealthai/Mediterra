@@ -167,45 +167,6 @@ function initGate() {
     };
 }
 
-// ── Cursor + magnetic buttons ─────────────────────────────────
-
-function initCursor() {
-    if (!finePtr || reduced) return;
-    const cur = $('#cursor'), label = $('#cursorLabel');
-    if (!cur) return;
-    document.documentElement.classList.add('has-cursor');
-
-    let x = -100, y = -100, cx = x, cy = y, seen = false;
-    cur.classList.add('is-hidden');
-    addEventListener('mousemove', e => {
-        x = e.clientX; y = e.clientY;
-        if (!seen) { seen = true; cx = x; cy = y; cur.classList.remove('is-hidden'); }
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
-    document.addEventListener('mouseenter', () => { if (seen) cur.classList.remove('is-hidden'); });
-    (function loop() {
-        cx += (x - cx) * .2; cy += (y - cy) * .2;
-        cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-        requestAnimationFrame(loop);
-    })();
-
-    document.addEventListener('mouseover', e => {
-        const lab = e.target.closest('[data-cursor]');
-        const link = e.target.closest('a, button, label, input[type="range"]');
-        cur.classList.toggle('is-label', !!lab);
-        cur.classList.toggle('is-link', !lab && !!link);
-        label.textContent = lab ? lab.dataset.cursor : '';
-    });
-
-    $$('.magnetic').forEach(el => {
-        el.addEventListener('mousemove', e => {
-            const r = el.getBoundingClientRect();
-            el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
-        });
-        el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-    });
-}
-
 // ── Navigation, menu, anchors, chapter tracking ───────────────
 
 function initNav() {
@@ -242,15 +203,12 @@ function initNav() {
         scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }));
 
-    const rail = $('.rail');
     const sections = $$('main section[id]');
     if (!sections.length) return;
     const io = new IntersectionObserver(entries => entries.forEach(en => {
         if (!en.isIntersecting) return;
         const id = en.target.id;
-        $$('.rail a').forEach(a => a.classList.toggle('is-active', a.dataset.target === id));
         $$('.nav-links a').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
-        rail?.classList.toggle('is-visible', id !== 'top');
     }), { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => io.observe(s));
 }
@@ -310,75 +268,9 @@ function initStory() {
     };
 }
 
-// ── Hero: animated sea currents ───────────────────────────────
-
-function initCurrents() {
-    const cv = $('#currents');
-    if (!cv) return;
-    const ctx = cv.getContext('2d');
-    let w, h, visible = true, mx = -9999, my = -9999, t = 0;
-
-    const size = () => {
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        w = cv.offsetWidth; h = cv.offsetHeight;
-        cv.width = w * dpr; cv.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    size();
-    addEventListener('resize', size);
-    addEventListener('pointermove', e => {
-        const r = cv.getBoundingClientRect();
-        mx = e.clientX - r.left; my = e.clientY - r.top;
-    }, { passive: true });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
-
-    const LINES = 18;
-    const draw = () => {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < LINES; i++) {
-            const base = h * (.3 + (i / LINES) * .62);
-            const amp = 10 + i * 1.4;
-            const amber = i % 6 === 3;
-            ctx.beginPath();
-            for (let x = -20; x <= w + 20; x += 14) {
-                const dx = x - mx, dy = base - my;
-                const pull = Math.exp(-(dx * dx + dy * dy) / 26000) * 46;
-                const y = base + Math.sin(x * .0042 + t * (.6 + i * .03) + i) * amp + Math.sin(x * .0011 - t * .25 + i * .5) * amp * .9 - pull;
-                x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = amber ? 'rgba(233,162,59,.28)' : `rgba(237,231,220,${.04 + (i / LINES) * .07})`;
-            ctx.lineWidth = amber ? 1.2 : 1;
-            ctx.stroke();
-        }
-    };
-
-    if (reduced) { draw(); return; }
-    (function loop() {
-        if (visible && !document.hidden) { t += .012; draw(); }
-        requestAnimationFrame(loop);
-    })();
-}
-
-// ── Marquee: drifts, speeds up with scroll velocity ───────────
-
-function initMarquee() {
-    const track = $('#marquee');
-    if (!track || reduced) return;
-    let x = 0, lastY = scrollY, vel = 0;
-    (function loop() {
-        const dy = scrollY - lastY; lastY = scrollY;
-        vel += (Math.abs(dy) * .25 - vel) * .1;
-        x -= .6 + vel;
-        const half = track.scrollWidth / 2;
-        if (-x >= half) x += half;
-        track.style.transform = `translate3d(${x}px,0,0)`;
-        requestAnimationFrame(loop);
-    })();
-}
-
-// ── Pinned sequences (photo essay, cultivation stages) ────────
+// ── Pinned photo essay ────────────────────────────────────────
 // A tall track with a sticky stage; progress through the track picks
-// the active item. Below 960px both become plain stacked lists.
+// the active photo. Below 960px it becomes a plain stacked list.
 
 const pinned = () => innerWidth > 960;
 const trackProgress = track => {
@@ -402,55 +294,6 @@ function initEssay() {
         marks.forEach((m, i) => m.classList.toggle('is-on', i === idx));
         stage.style.setProperty('--glow', cells[idx].dataset.glow || '#8FD3DE');
     };
-}
-
-function initDescent() {
-    const track = $('#descentTrack');
-    if (!track) return null;
-    const host = track.closest('section');
-    const steps = $$('.dstep', track), num = $('#stageNum'), g = $('#clusters');
-    const COUNT = 12;
-    for (let i = 0; i < COUNT; i++) {
-        const y = 40 + i * 38, side = i % 2 ? 1 : -1;
-        g.insertAdjacentHTML('beforeend',
-            `<g style="transform:scale(0)"><ellipse cx="${60 + side * 12}" cy="${y}" rx="7" ry="13" transform="rotate(${side * 24} ${60 + side * 12} ${y})"/>` +
-            `<ellipse cx="${60 + side * 22}" cy="${y + 8}" rx="6" ry="11" transform="rotate(${side * 40} ${60 + side * 22} ${y + 8})"/>` +
-            `<ellipse cx="${60 + side * 4}" cy="${y + 14}" rx="5" ry="10" transform="rotate(${side * 10} ${60 + side * 4} ${y + 14})"/></g>`);
-    }
-    const clusters = $$('g', g);
-    let cur = -1;
-    return () => {
-        const p = pinned() ? trackProgress(track) : 1;
-        host.style.setProperty('--p', p.toFixed(4));
-        clusters.forEach((c, i) => { c.style.transform = `scale(${clamp((p * 1.12 - i / COUNT) * 5)})`; });
-        const idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
-        if (idx === cur) return;
-        cur = idx;
-        steps.forEach((s, i) => { s.classList.toggle('is-on', i === idx); s.classList.toggle('is-past', i < idx); });
-        num.textContent = String(idx + 1).padStart(2, '0');
-    };
-}
-
-// ── Origin: history timeline ──────────────────────────────────
-
-function initEras() {
-    const box = $('#eras');
-    if (!box) return;
-    const tabs = $$('.era', box), figs = $$('.era-fig', box);
-    const select = i => {
-        tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-        figs.forEach((f, j) => f.classList.toggle('is-on', i === j));
-    };
-    tabs.forEach((t, i) => {
-        t.addEventListener('click', () => select(i));
-        t.addEventListener('keydown', e => {
-            const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-            if (!k) return;
-            e.preventDefault();
-            const n = (i + k + tabs.length) % tabs.length;
-            select(n); tabs[n].focus();
-        });
-    });
 }
 
 // ── Cultivation diagram hotspots ──────────────────────────────
@@ -624,7 +467,7 @@ function initCareersForm() {
     form.addEventListener('change', e => { if (e.target.name) setError(form, e.target.name, ''); });
 }
 
-// ── Copy buttons + Athens clock ───────────────────────────────
+// ── Copy buttons ───────────────────────────────
 
 function initContact() {
     $$('.copy[data-copy]').forEach(b => b.addEventListener('click', async () => {
@@ -634,12 +477,6 @@ function initContact() {
         setTimeout(() => { b.classList.remove('done'); b.textContent = T.copy; }, 1800);
     }));
 
-    const clocks = $$('.athens-time');
-    if (!clocks.length) return;
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit' });
-    const tick = () => { const s = fmt.format(new Date()); clocks.forEach(c => { c.textContent = s; }); };
-    tick();
-    setInterval(tick, 15000);
 }
 
 // ── Insights filters ──────────────────────────────────────────
@@ -655,18 +492,12 @@ function initFilters() {
     }));
 }
 
-// ── One scroll-linked frame for everything that tracks scroll ─
+// ── One scroll-linked frame for everything that tracks scroll
 
 function initScrollFrame(fns) {
-    const bar = $('#progressBar');
     const run = fns.filter(Boolean);
     let ticking = false;
-    const frame = () => {
-        ticking = false;
-        const max = document.documentElement.scrollHeight - innerHeight;
-        if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-        run.forEach(fn => fn());
-    };
+    const frame = () => { ticking = false; run.forEach(fn => fn()); };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', req, { passive: true });
     addEventListener('resize', req);
@@ -678,12 +509,8 @@ function initScrollFrame(fns) {
 document.addEventListener('DOMContentLoaded', () => {
     loadAdminData().catch(e => console.warn('Admin images:', e));
     const gate = initGate();
-    initCursor();
     initNav();
     initReveal();
-    initCurrents();
-    initMarquee();
-    initEras();
     initHotspots();
     initCalendar();
     initPillars();
@@ -691,5 +518,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initCareersForm();
     initContact();
     initFilters();
-    initScrollFrame([gate, initStory(), initEssay(), initDescent()]);
+    initScrollFrame([gate, initStory(), initEssay()]);
 });

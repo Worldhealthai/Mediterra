@@ -2,6 +2,8 @@
 
 Static site: plain HTML, CSS and JavaScript. No build step, no framework. Hosted on Vercel.
 
+Colours follow the design hand-off: sea-mist `#EEF1F3`, navy `#062443`, blue `#1F6FEB`, deep-sea panels `#04162a` → `#062443` → `#0f4a63` with cyan `#7cc5e3`, and orange `#e8862f` for small dots and the enquiry button. They are set as tokens at the top of `styles.css`.
+
 ```
 index.html        English homepage   → https://mediterramf.com/
 el/index.html     Greek homepage     → https://mediterramf.com/el
@@ -21,8 +23,8 @@ To look at it locally, run `python3 -m http.server` in this folder and open http
 | `#top` | The logo opens like a shell as you scroll, revealing the hero. Only on the first visit per browser session; skipped with reduced motion. |
 | `#story` | Paragraph lights up word by word; facts with count-up numbers. |
 | `#essay` | "A day on the water": eight photos, pinned while you scroll. Plain photo list on phones. |
-| `#origin` | History of the strait. Click a year to see the bronzes and the springs. |
-| `#cultivation` | Long-line diagram with clickable points, then the eight stages with a mussel rope that grows as you scroll. |
+| `#origin` | History of the strait: the strait today, both bronzes and the springs, all visible at once. |
+| `#cultivation` | Long-line diagram with clickable points. |
 | `#mussels` | Species and harvest calendar. The calendar marks the current month in Greece. |
 | `#responsibility` | Respect, Care, Family. |
 | `#contact` | Partnership form with a live summary, plus email and phone. |
@@ -41,8 +43,8 @@ House style: no em dashes in visible text.
 | Admin slot | Where on the page |
 |---|---|
 | Hero | Background behind the hero headline |
-| Location | The first picture in the history timeline (480 BC) |
-| Method | Behind the growing mussel rope in the eight stages |
+| Location | The first picture in the history row (480 BC) |
+| Method | The photo beside the careers form |
 | Gallery 1 to 6 | The first six photos of "A day on the water". The caption typed in the admin replaces the photo's title. Photos 7 and 8 come from `images/`. |
 | Logo | Navigation logo |
 
@@ -61,7 +63,6 @@ The field names (`data-form="partnership"`: company, country, business_type, ema
 - Contact email and phone (currently mediterramf@gmail.com and +30 698 409 2007).
 - VAT and GEMI registry numbers for the footer (left out until confirmed).
 - Dates for the Artemision bronzes, with the National Archaeological Museum.
-- The eight cultivation stages: timing, seed handling and stocking against Mediterra's own workflow.
 - Traceability and food-safety wording before making specific claims.
 - A privacy policy page (it must cover CV storage and how long CVs are kept), and a cookie notice if analytics are added. Then link both from the footer and from the consent boxes.
 

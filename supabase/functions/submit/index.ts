@@ -8,7 +8,7 @@
 //   RESEND_API_KEY   required for email (saving works without it)
 //   MAIL_TO          optional, defaults to mediterramf@gmail.com
 //   MAIL_FROM        optional, defaults to Resend's test sender
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
+// SUPABASE_URL and the project's secret key are provided automatically.
 // ================================================================
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -31,7 +31,16 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
-const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+// Prefer the new secret keys; fall back to the legacy service-role key
+function serverKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+    const k = keys.default ?? Object.values(keys)[0];
+    if (typeof k === 'string' && k) return k;
+  } catch { /* not set */ }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+}
+const db = createClient(Deno.env.get('SUPABASE_URL')!, serverKey(), { auth: { persistSession: false } });
 
 const clean = (v: FormDataEntryValue | null, max = 2000) =>
   typeof v === 'string' ? v.trim().slice(0, max) : '';

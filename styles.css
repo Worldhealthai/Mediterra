@@ -239,8 +239,16 @@ body.is-locked { overflow: hidden; }
    ESSAY: a day on the water (pinned)
    ================================================================ */
 .essay { padding-top: clamp(4rem, 8vw, 7rem); }
-.essay-head { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 4rem; align-items: end; margin-bottom: 1rem; }
-.essay-head .kicker { grid-column: 1 / -1; }
+.essay-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: center; margin-bottom: 1rem; }
+.essay-intro .lead { margin-top: 1.6rem; max-width: 26rem; }
+/* Contact sheet of the eight photos; each one jumps to its place in the essay */
+.essay-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.essay-thumbs li:nth-child(even) { transform: translateY(18px); }
+.essay-thumbs a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: var(--navy); box-shadow: 0 14px 30px rgba(4,22,42,.12); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.essay-thumbs img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.essay-thumbs span { position: absolute; left: .6rem; bottom: .55rem; color: var(--white); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.essay-thumbs a:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(4,22,42,.2); }
+.essay-thumbs a:hover img { transform: scale(1.06); }
 .essay-track { position: relative; height: calc(100svh + var(--n) * 55svh); }
 .essay-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; --glow: #7cc5e3; transition: --glow 1s; }
 .essay-stage::before { content: ''; position: absolute; right: -12%; top: 6%; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 62%); opacity: .28; filter: blur(80px); pointer-events: none; }
@@ -514,6 +522,7 @@ a.crow-v:hover { color: var(--accent); }
   .story-text { margin-left: 0; }
 
   .essay-head, .split-head, .origin-copy { grid-template-columns: 1fr; }
+  .essay-thumbs { display: none; }
   .origin-copy .lead-lg { grid-row: auto; }
 
   .essay-track { height: auto; }

@@ -102,6 +102,8 @@ function applyImages(cfg) {
             const img = $('.g-img', cell);
             const cap = $('.g-overlay span', cell);
             if (img && item.src) img.src = item.src;
+            const thumb = $$('.essay-thumbs img')[i];
+            if (thumb && item.src) thumb.src = item.src;
             if (item.alt && !/^Gallery image \d+$/.test(item.alt)) {
                 if (img) img.alt = item.alt;
                 if (cap) cap.textContent = item.alt;
@@ -283,6 +285,15 @@ function initEssay() {
     if (!track) return null;
     const stage = $('#essayStage'), cells = $$('.g-cell', track), marks = $$('.essay-index li', track);
     let cur = -1;
+    // Thumbnails above the essay jump to that photo's place in the track
+    $$('.essay-thumbs a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        const i = +a.dataset.jump;
+        const top = pinned()
+            ? track.getBoundingClientRect().top + scrollY + ((i + .5) / cells.length) * (track.offsetHeight - innerHeight)
+            : cells[i].getBoundingClientRect().top + scrollY - 90;
+        scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+    }));
     return () => {
         if (!pinned()) { if (cur !== -2) { cur = -2; cells.forEach(c => c.classList.remove('is-on', 'is-past')); } return; }
         const p = trackProgress(track);

@@ -49,7 +49,7 @@ The admin panel's Images tab changes pictures without editing code. Slots and wh
 
 ## Forms, submissions and the admin panel
 
-The partnership and careers forms send to a Supabase Edge Function (`supabase/functions/submit`). It saves each submission, stores CVs in a private bucket, and emails a branded notification to mediterramf@gmail.com through Resend. Visitors see a thank-you message on the page. If the function can't be reached, the forms fall back to opening the visitor's email app.
+The partnership and careers forms send to a Vercel function (`api/submit.js`). It saves each submission to Supabase, stores CVs in a private bucket, and emails a branded notification to mediterramf@gmail.com through Resend, using the `RESEND_API_KEY` environment variable in Vercel. Visitors see a thank-you message on the page. If sending fails, the form stays filled in and shows a message with an email link.
 
 `/admin` (`admin.html`, `admin.js`) uses a real Supabase login. Only emails listed in the `admins` table can see or change anything; the database enforces it. Tabs: Enquiries, Applications (with CV downloads), Images.
 

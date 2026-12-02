@@ -80,7 +80,9 @@
         /* Images */
         .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1rem; }
         .slot { background:var(--white); border-radius:16px; overflow:hidden; display:grid; }
-        .slot-img { aspect-ratio:4/3; background:#dde4ea center/cover no-repeat; display:grid; place-items:center; color:var(--text-3); font-size:.8rem; }
+        .slot-img { position:relative; aspect-ratio:4/3; background:#dde4ea center/cover no-repeat; }
+        .slot-img.is-logo { background-size:contain; background-color:var(--mist); background-origin:content-box; padding:1.2rem; }
+        .slot-tag { position:absolute; left:.7rem; top:.7rem; padding:.25rem .6rem; border-radius:999px; background:rgba(4,22,42,.7); color:#fff; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
         .slot-body { padding:1rem; display:grid; gap:.6rem; }
         .slot-body h3 { font-size:.95rem; }
         .slot-body .input { min-height:40px; font-size:.88rem; }

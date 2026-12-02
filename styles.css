@@ -165,10 +165,10 @@ body.is-locked { overflow: hidden; }
    GATE: the logo opens like a shell, revealing the hero
    --g goes 0 → 1 as the doors part (set by script.js)
    ================================================================ */
-.gate { position: relative; height: 100svh; }
-.js .gate { height: 230svh; }
-.gate-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.gate-open .gate { height: 100svh; }
+.gate { position: relative; height: 100vh; height: 100svh; }
+.js .gate { height: 230vh; height: 230svh; }
+.gate-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.gate-open .gate { height: 100vh; height: 100svh; }
 
 .hero { position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; background: var(--navy-2); transform: scale(calc(1.1 - var(--g, 1) * .1)); }
 .hero-media { position: absolute; inset: -6% 0; z-index: -3; }
@@ -203,7 +203,7 @@ body.is-locked { overflow: hidden; }
 .half { position: absolute; top: 47%; width: 0; height: 0; }
 .door-l .half { left: 100%; }
 .door-r .half { left: 0; }
-.half img { position: absolute; left: 0; top: 0; height: min(46svh, 420px); width: auto; max-width: none; transform: translate(-50%, -50%) scale(calc(1 + var(--g, 0) * .35)); }
+.half img { position: absolute; left: 0; top: 0; height: min(46vh, 420px); height: min(46svh, 420px); width: auto; max-width: none; transform: translate(-50%, -50%) scale(calc(1 + var(--g, 0) * .35)); }
 .pearl { position: absolute; left: 50%; top: 47%; z-index: 6; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(255,214,150,.95) 0%, rgba(232,134,47,.55) 30%, rgba(232,134,47,0) 70%); filter: blur(6px);
   opacity: var(--pearl, 0); transform: scale(calc(.25 + var(--g, 0) * 3)); }
@@ -246,8 +246,8 @@ body.is-locked { overflow: hidden; }
 /* Heading lives inside the pinned stage: top-left, captions bottom-left, photo right */
 .essay-head { position: absolute; z-index: 2; top: calc(var(--nav-h) + 1.5rem); left: calc((100% - var(--ew)) / 2); width: min(26rem, 40%); }
 .essay-head .lead { margin-top: 1rem; font-size: .98rem; }
-.essay-track { position: relative; height: calc(100svh + var(--n) * 50svh); }
-.essay-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; --ew: min(calc(100% - 2 * var(--pad)), 72rem); }
+.essay-track { position: relative; height: calc(100vh + var(--n) * 50vh); height: calc(100svh + var(--n) * 50svh); }
+.essay-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --ew: min(calc(100% - 2 * var(--pad)), 72rem); }
 /* Full-bleed photo frame; each photo wipes up over the last as you scroll (script.js) */
 .essay-slides { position: absolute; top: calc(var(--nav-h) + 1.5rem); bottom: 3rem; left: calc((100% - var(--ew)) / 2); width: var(--ew); }
 /* Progress line under the captions */

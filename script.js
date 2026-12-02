@@ -397,9 +397,9 @@ function initPillars() {
     });
 }
 
-// ── Forms: validate, then send to the Supabase "submit" function ─
-// The function saves the submission and emails it to the farm (see
-// supabase/SETUP.md). If it can't be reached, the form stays filled in
+// ── Forms: validate, then send to /api/submit ───────────────────
+// The Vercel function saves the submission to Supabase and emails it to
+// the farm (see supabase/SETUP.md). If it can't be reached, the form stays filled in
 // and shows a message with an email link as a backup.
 
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -448,12 +448,8 @@ async function sendForm(form, kind, fallback, thanks) {
     fd.set('language', LANG);
     fd.set('started', form.dataset.started || '');
     try {
-        if (typeof SUPABASE_CONFIG === 'undefined') throw new Error('no config');
-        const res = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/submit`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`, apikey: SUPABASE_CONFIG.anonKey },
-            body: fd,
-        });
+        // Vercel function in api/submit.js (same site, so the path works on every page)
+        const res = await fetch('/api/submit', { method: 'POST', body: fd });
         if (!res.ok) throw new Error(`status ${res.status}`);
         const done = document.createElement('div');
         done.className = 'form-done';

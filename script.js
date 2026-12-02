@@ -102,6 +102,8 @@ function applyImages(cfg) {
             const img = $('.g-img', cell);
             const cap = $('.g-overlay span', cell);
             if (img && item.src) img.src = item.src;
+            const thumb = $$('.essay-thumbs img')[i];
+            if (thumb && item.src) thumb.src = item.src;
             if (item.alt && !/^Gallery image \d+$/.test(item.alt)) {
                 if (img) img.alt = item.alt;
                 if (cap) cap.textContent = item.alt;
@@ -173,12 +175,20 @@ function initNav() {
     const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
     if (!nav) return;
 
-    let last = scrollY;
+    // Stays visible: tucks away only after a long downward run well past
+    // the hero, and returns on any small scroll up
+    const gate = $('.gate');
+    let last = scrollY, down = 0, up = 0;
     addEventListener('scroll', () => {
-        const y = scrollY;
-        nav.classList.toggle('is-solid', y > 40);
-        if (!menu?.classList.contains('is-open')) nav.classList.toggle('is-hidden', y > last && y > 300);
+        const y = scrollY, dy = y - last;
         last = y;
+        nav.classList.toggle('is-solid', y > 40);
+        if (menu?.classList.contains('is-open')) return;
+        if (dy > 0) { down += dy; up = 0; } else { up -= dy; down = 0; }
+        const pastHero = y > (gate ? gate.offsetHeight : 0) + innerHeight * .5;
+        if (!pastHero) down = 0;   // scrolling through the hero doesn't count
+        if (pastHero && down > 900) nav.classList.add('is-hidden');
+        if (up > 30 || !pastHero) nav.classList.remove('is-hidden');
     }, { passive: true });
 
     const setMenu = open => {
@@ -282,17 +292,45 @@ function initEssay() {
     const track = $('#essayTrack');
     if (!track) return null;
     const stage = $('#essayStage'), cells = $$('.g-cell', track), marks = $$('.essay-index li', track);
-    let cur = -1;
+    const imgs = cells.map(c => $('.g-img', c));
+    const n = cells.length, W = .4;   // each wipe takes the last 40% of the previous photo's scroll
+    let cur = -1, mode = '';
+    // Thumbnails above the essay jump to that photo, once it has fully wiped in
+    $$('.essay-thumbs a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        const i = +a.dataset.jump;
+        const top = pinned()
+            ? track.getBoundingClientRect().top + scrollY + ((i + .3) / n) * (track.offsetHeight - innerHeight)
+            : cells[i].getBoundingClientRect().top + scrollY - 90;
+        scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+    }));
     return () => {
-        if (!pinned()) { if (cur !== -2) { cur = -2; cells.forEach(c => c.classList.remove('is-on', 'is-past')); } return; }
-        const p = trackProgress(track);
+        if (!pinned()) {
+            if (mode !== 'list') {
+                mode = 'list';
+                cells.forEach((c, i) => { c.style.clipPath = ''; c.classList.add('is-on'); imgs[i].style.transform = ''; imgs[i].style.filter = ''; });
+            }
+            return;
+        }
+        mode = 'pin';
+        const p = trackProgress(track), u = p * n;
         stage.style.setProperty('--p', p.toFixed(4));
-        const idx = Math.min(cells.length - 1, Math.floor(p * cells.length));
-        if (idx === cur) return;
-        cur = idx;
-        cells.forEach((c, i) => { c.classList.toggle('is-on', i === idx); c.classList.toggle('is-past', i < idx); });
-        marks.forEach((m, i) => m.classList.toggle('is-on', i === idx));
-        stage.style.setProperty('--glow', cells[idx].dataset.glow || '#8FD3DE');
+        let active = 0;
+        cells.forEach((c, i) => {
+            const r = i === 0 ? 1 : clamp((u - (i - W)) / W);          // how far this photo has wiped in
+            const next = i < n - 1 ? clamp((u - (i + 1 - W)) / W) : 0;  // how far the next one covers it
+            c.style.clipPath = r >= 1 ? 'none' : `inset(${((1 - r) * 100).toFixed(2)}% 0 0 0)`;
+            if (!reduced) {
+                const life = clamp((u - (i - W)) / (1 + W));            // slow zoom out across its time on screen
+                imgs[i].style.transform = `translate3d(0, ${(-7 * next).toFixed(2)}%, 0) scale(${(1.12 - .1 * life).toFixed(4)})`;
+                imgs[i].style.filter = next > 0 ? `brightness(${(1 - .45 * next).toFixed(3)})` : '';
+            }
+            if (r >= .6) active = i;
+        });
+        if (active === cur) return;
+        cur = active;
+        cells.forEach((c, i) => c.classList.toggle('is-on', i === active));
+        marks.forEach((m, i) => m.classList.toggle('is-on', i === active));
     };
 }
 

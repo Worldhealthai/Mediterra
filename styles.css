@@ -223,8 +223,11 @@ body.is-locked { overflow: hidden; }
    STORY
    ================================================================ */
 .story { padding: clamp(5rem, 9vw, 7.5rem) 0 clamp(2rem, 4vw, 3rem); }
-.story-h { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.story-text { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.15; letter-spacing: -.012em; max-width: 26ch; margin-left: auto; }
+.story .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+.story .kicker, .story-h { grid-column: 1; }
+.story-text { grid-column: 2; grid-row: 2; align-self: start; padding-top: .4rem; }
+.story .stats, .story .link-arr { grid-column: 1 / -1; }
+.story-text { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.15; letter-spacing: -.012em; max-width: 30ch; }
 .js .story-text .w { color: rgba(6,36,67,.16); transition: color .5s var(--ease); }
 .js .story-text .w.lit { color: var(--navy); }
 .js .story-text .w.lit.accent { color: var(--blue); }
@@ -239,7 +242,7 @@ body.is-locked { overflow: hidden; }
 /* ================================================================
    ESSAY: a day on the water (pinned)
    ================================================================ */
-.essay { padding-top: clamp(4rem, 8vw, 7rem); }
+.essay { padding-top: clamp(3rem, 5vw, 4.5rem); }
 .essay-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: center; margin-bottom: 1rem; }
 .essay-intro .lead { margin-top: 1.6rem; max-width: 26rem; }
 /* Contact sheet of the eight photos; each one jumps to its place in the essay */
@@ -525,7 +528,8 @@ a.crow-v:hover { color: var(--accent); }
 
   .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .stat { padding: 1.5rem; border-radius: 14px; }
-  .story-text { margin-left: 0; }
+  .story .wrap { grid-template-columns: 1fr; }
+  .story-text { grid-column: 1; grid-row: auto; margin-top: 2rem; }
 
   .essay-head, .split-head, .origin-copy { grid-template-columns: 1fr; }
   .essay-thumbs { display: none; }

@@ -292,7 +292,7 @@ function initEssay() {
     const track = $('#essayTrack');
     if (!track) return null;
     const stage = $('#essayStage'), cells = $$('.g-cell', track), marks = $$('.essay-index li', track);
-    const imgs = cells.map(c => $('.g-img', c));
+    const imgs = cells.map(c => $('.g-img', c)), frames = cells.map(c => $('.g-frame', c));
     const n = cells.length, W = .4;   // each wipe takes the last 40% of the previous photo's scroll
     let cur = -1, mode = '';
     // Thumbnails above the essay jump to that photo, once it has fully wiped in
@@ -308,7 +308,7 @@ function initEssay() {
         if (!pinned()) {
             if (mode !== 'list') {
                 mode = 'list';
-                cells.forEach((c, i) => { c.style.clipPath = ''; c.classList.add('is-on'); imgs[i].style.transform = ''; imgs[i].style.filter = ''; });
+                cells.forEach((c, i) => { frames[i].style.clipPath = ''; c.classList.add('is-on'); imgs[i].style.transform = ''; imgs[i].style.filter = ''; });
             }
             return;
         }
@@ -319,7 +319,7 @@ function initEssay() {
         cells.forEach((c, i) => {
             const r = i === 0 ? 1 : clamp((u - (i - W)) / W);          // how far this photo has wiped in
             const next = i < n - 1 ? clamp((u - (i + 1 - W)) / W) : 0;  // how far the next one covers it
-            c.style.clipPath = r >= 1 ? 'none' : `inset(${((1 - r) * 100).toFixed(2)}% 0 0 0)`;
+            frames[i].style.clipPath = r >= 1 ? 'none' : `inset(${((1 - r) * 100).toFixed(2)}% 0 0 0)`;
             if (!reduced) {
                 const life = clamp((u - (i - W)) / (1 + W));            // slow zoom out across its time on screen
                 imgs[i].style.transform = `translate3d(0, ${(-7 * next).toFixed(2)}%, 0) scale(${(1.12 - .1 * life).toFixed(4)})`;

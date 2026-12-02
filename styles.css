@@ -247,24 +247,24 @@ body.is-locked { overflow: hidden; }
 .essay-track { position: relative; height: calc(100svh + var(--n) * 50svh); }
 .essay-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 /* Full-bleed photo frame; each photo wipes up over the last as you scroll (script.js) */
-.essay-slides { position: absolute; top: calc(var(--nav-h) + 1.5rem); bottom: 2.5rem; left: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); border-radius: 18px; overflow: hidden; background: var(--navy-2); isolation: isolate; }
-.essay-slides::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 4; background: var(--cyan); transform: scaleX(var(--p, 0)); transform-origin: left; }
-.essay .g-cell { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); will-change: clip-path; }
-.essay .g-cell:first-child { clip-path: none; }
-.essay .g-frame { position: absolute; inset: 0; overflow: hidden; }
+.essay-slides { position: absolute; top: calc(var(--nav-h) + 1rem); bottom: 3rem; left: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); }
+/* Progress line under the captions */
+.essay-slides::before, .essay-slides::after { content: ''; position: absolute; left: calc(50% - 8rem); bottom: 0; height: 2px; width: 16rem; border-radius: 2px; }
+.essay-slides::before { background: var(--line); }
+.essay-slides::after { background: var(--blue); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.essay .g-cell { position: absolute; inset: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 28rem) auto; justify-content: center; align-items: center; gap: clamp(3rem, 8vw, 8rem); pointer-events: none; }
+/* Each photo keeps its upright shape; the next one wipes up inside the same frame */
+.essay .g-frame { grid-column: 2; grid-row: 1; position: relative; height: min(100%, 62svh, 600px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; clip-path: inset(100% 0 0 0); will-change: clip-path; box-shadow: 0 24px 50px rgba(4,22,42,.14); }
+.essay .g-cell:first-child .g-frame { clip-path: none; }
 .essay .g-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
-.essay .g-cell::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(4,22,42,.82) 0%, rgba(4,22,42,.3) 38%, transparent 62%), linear-gradient(90deg, rgba(4,22,42,.5) 0%, transparent 55%); }
-.essay .g-overlay { position: absolute; z-index: 2; left: clamp(1.4rem, 3vw, 2.6rem); bottom: clamp(2rem, 6vh, 3.8rem); max-width: 40rem; display: grid; gap: 1rem; color: var(--white); }
-.essay .g-overlay > * { opacity: 0; transform: translateY(36px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.essay .g-overlay { grid-column: 1; grid-row: 1; display: grid; gap: .9rem; max-width: 30rem; }
+.essay .g-overlay > * { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
 .essay .g-cell.is-on .g-overlay > * { opacity: 1; transform: none; }
-.essay .g-cell.is-on .g-overlay b { transition-delay: .1s; }
-.essay .g-cell.is-on .g-overlay span { transition-delay: .18s; }
-.essay .g-cell.is-on .g-overlay small { transition-delay: .3s; }
+.essay .g-cell.is-on .g-overlay small { transition-delay: .15s; }
 .g-overlay b { display: none; }
-.g-overlay span { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 4rem); line-height: .95; letter-spacing: -.02em; color: var(--white); }
-.g-overlay small { font-size: 1rem; color: rgba(238,241,243,.86); max-width: 28rem; line-height: 1.6; }
-.essay-stage .skip { right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); bottom: .7rem; color: var(--text-3); }
+.g-overlay span { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 4rem); line-height: .95; letter-spacing: -.02em; color: var(--navy); }
+.g-overlay small { font-size: 1rem; color: var(--text-2); max-width: 26rem; line-height: 1.6; }
+.essay-stage .skip { right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); bottom: 1.2rem; color: var(--text-3); }
 .essay-stage .skip:hover { color: var(--blue); }
 
 /* ================================================================
@@ -520,12 +520,14 @@ a.crow-v:hover { color: var(--accent); }
 
   .essay-track { height: auto; }
   .essay-stage { position: relative; height: auto; overflow: visible; }
-  .essay-slides { position: static; display: grid; gap: 12px; padding: 1.5rem var(--gap) 4rem; background: none; overflow: visible; border-radius: 0; }
-  .essay .g-cell, .essay .g-cell:first-child { position: relative; inset: auto; aspect-ratio: 4 / 5; clip-path: none !important; border-radius: 14px; overflow: hidden; }
+  .essay-slides { position: static; display: grid; gap: 2.4rem; padding: 1.5rem var(--pad) 4rem; }
+  .essay-slides::before { display: none; }
+  .essay .g-cell { position: relative; inset: auto; display: flex; flex-direction: column; align-items: stretch; gap: 1rem; pointer-events: auto; }
+  .essay .g-frame, .essay .g-cell:first-child .g-frame { height: auto; width: 100%; aspect-ratio: 4 / 5; clip-path: none !important; }
   .essay .g-img { transform: none !important; filter: none !important; }
   .essay .g-overlay > * { opacity: 1; transform: none; }
-  .essay .g-overlay { left: 1.3rem; right: 1.3rem; bottom: 1.4rem; gap: .5rem; }
-  .g-overlay span { font-size: clamp(2.2rem, 9vw, 3rem); }
+  .essay .g-overlay { gap: .4rem; }
+  .g-overlay span { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .g-overlay small { font-size: .95rem; }
 
   .era-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 5rem; }

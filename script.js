@@ -27,6 +27,7 @@ const T = {
         calNow: (m, s) => `It's ${m} now: ${s.toLowerCase()}.`, calNext: ' The next harvest starts in May.',
         sending: 'Sending…', sentT: 'Thank you.', sentP: 'Your enquiry has reached us. We will reply within one working day.', sentC: 'Your application has reached us. We will be in touch when a suitable position opens.',
         errCv: 'Please choose a PDF or Word file under 5 MB.',
+        sendFail: 'Sorry, that did not send. Please try again in a moment, or email us at',
     },
     el: {
         copied: 'Αντιγράφηκε', copyFail: 'Η αντιγραφή απέτυχε', copy: 'Αντιγραφή', copiedBtn: 'Αντιγράφηκε',
@@ -42,6 +43,7 @@ const T = {
         calNow: (m, s) => `Τώρα είναι ${m}: ${s.toLowerCase()}.`, calNext: ' Η επόμενη συγκομιδή ξεκινά τον Μάιο.',
         sending: 'Αποστολή…', sentT: 'Σας ευχαριστούμε.', sentP: 'Το αίτημά σας ελήφθη. Θα απαντήσουμε μέσα σε μία εργάσιμη ημέρα.', sentC: 'Η αίτησή σας ελήφθη. Θα επικοινωνήσουμε μαζί σας όταν ανοίξει κατάλληλη θέση.',
         errCv: 'Επιλέξτε αρχείο PDF ή Word έως 5 MB.',
+        sendFail: 'Η αποστολή δεν ολοκληρώθηκε. Δοκιμάστε ξανά σε λίγο ή στείλτε μας email στο',
     },
 }[LANG];
 
@@ -397,8 +399,8 @@ function initPillars() {
 
 // ── Forms: validate, then send to the Supabase "submit" function ─
 // The function saves the submission and emails it to the farm (see
-// supabase/SETUP.md). If it isn't reachable yet, fall back to opening
-// the visitor's email app so no enquiry is lost.
+// supabase/SETUP.md). If it can't be reached, the form stays filled in
+// and shows a message with an email link as a backup.
 
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -462,9 +464,21 @@ async function sendForm(form, kind, fallback, thanks) {
         form.replaceWith(done);
         done.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
     } catch (err) {
-        console.warn('Form function unavailable, falling back to email:', err);
+        // Stay on the page with the details intact, and offer email as a backup
+        console.warn('Form could not be sent:', err);
         btn.disabled = false; btn.textContent = label;
-        fallback();
+        let note = $('.form-fail', form);
+        if (!note) {
+            note = document.createElement('p');
+            note.className = 'form-fail';
+            note.setAttribute('role', 'alert');
+            $('.form-actions', form).after(note);
+        }
+        note.innerHTML = '';
+        const a = document.createElement('a');
+        a.href = '#'; a.textContent = EMAIL;
+        a.addEventListener('click', e => { e.preventDefault(); fallback(); });
+        note.append(T.sendFail + ' ', a, '.');
     }
 }
 

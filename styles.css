@@ -222,22 +222,16 @@ body.is-locked { overflow: hidden; }
 /* ================================================================
    STORY
    ================================================================ */
-.story { padding: clamp(5rem, 9vw, 7.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.story { padding: clamp(5rem, 9vw, 7.5rem) 0 clamp(4rem, 7vw, 6rem); }
 .story .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
 .story .kicker, .story-h { grid-column: 1; }
 .story-text { grid-column: 2; grid-row: 2; align-self: start; padding-top: .4rem; }
-.story .stats, .story .link-arr { grid-column: 1 / -1; }
 .story-text { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.15; letter-spacing: -.012em; max-width: 30ch; }
 .js .story-text .w { color: rgba(6,36,67,.16); transition: color .5s var(--ease); }
 .js .story-text .w.lit { color: var(--navy); }
 .js .story-text .w.lit.accent { color: var(--blue); }
 .story-text em { font-style: italic; color: var(--blue); }
 .js .story-text em { color: inherit; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: clamp(4rem, 8vw, 7rem) 0 2.4rem; }
-.stat { padding: 2rem; background: var(--white); border-radius: 18px; }
-.stat-v { font-family: var(--serif); font-size: clamp(2.3rem, 3.4vw, 3.4rem); line-height: 1; display: flex; align-items: baseline; gap: .35rem; font-variant-numeric: tabular-nums; color: var(--navy); }
-.stat-v small { font-family: var(--mono); font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
-.stat p { color: var(--text-2); margin-top: 1rem; font-size: .9rem; line-height: 1.55; max-width: 15rem; }
 
 /* ================================================================
    ESSAY: a day on the water (pinned)
@@ -331,13 +325,17 @@ body.is-locked { overflow: hidden; }
 .mussels-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .mussels-photo:hover img { transform: scale(1.04); }
 .species { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.9rem); color: var(--cyan); margin: 1rem 0 1.6rem; }
-.nutri { margin-top: 1.8rem; }
-.nutri-t { color: var(--cyan); margin-bottom: .9rem; }
-.nutri dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.nutri dl > div { padding: .9rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.nutri dt { font-size: .8rem; color: var(--text-3); margin-bottom: .2rem; }
-.nutri dd { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--text); }
-.nutri-note { margin-top: .7rem; font-size: .78rem; color: var(--text-3); }
+.nutri { margin-top: 2rem; padding: 1.5rem 1.6rem 1.3rem; border-radius: 18px; background: linear-gradient(135deg, rgba(124,197,227,.12), rgba(238,241,243,.03)); border: 1px solid rgba(124,197,227,.18); }
+.nutri-t { color: var(--cyan); margin-bottom: 1.1rem; }
+/* Protein leads as the hero figure; the rest sit in a quiet row */
+.nutri dl { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 1rem 1.4rem; align-items: end; }
+.nutri dl > div { display: flex; flex-direction: column-reverse; gap: .3rem; padding-left: .8rem; border-left: 2px solid rgba(124,197,227,.35); }
+.nutri dl > div:first-child { padding: 0 1.6rem 0 0; border-left: 0; border-right: 1px solid var(--line); }
+.nutri dt { font-size: .74rem; letter-spacing: .04em; color: var(--text-3); }
+.nutri dd { font-family: var(--serif); font-size: 1.45rem; line-height: 1; color: var(--text); white-space: nowrap; }
+.nutri dl > div:first-child dd { font-size: clamp(2.8rem, 4vw, 3.6rem); color: var(--cyan); }
+.nutri dl > div:first-child dt { font-size: .8rem; color: var(--text-2); }
+.nutri-note { margin-top: 1.1rem; font-size: .74rem; color: var(--text-3); }
 .cal { margin-top: 2.6rem; padding: 1.6rem; border: 1px solid rgba(238,241,243,.14); border-radius: 14px; background: rgba(238,241,243,.06); }
 .cal-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
 .cal-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
@@ -523,8 +521,6 @@ a.crow-v:hover { color: var(--accent); }
 @media (max-width: 960px) {
   :root { --gap: 12px; }
 
-  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .stat { padding: 1.5rem; border-radius: 14px; }
   .story .wrap { grid-template-columns: 1fr; }
   .story-text { grid-column: 1; grid-row: auto; margin-top: 2rem; }
 
@@ -558,6 +554,8 @@ a.crow-v:hover { color: var(--accent); }
 
 
   .mussels-grid, .careers-grid, .composer { grid-template-columns: 1fr; }
+  .nutri dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nutri dl > div:first-child { grid-column: 1 / -1; border-right: 0; padding: 0 0 .9rem; border-bottom: 1px solid var(--line); }
   .mussels-photo { position: relative; top: 0; aspect-ratio: 4 / 3; }
   .brief { position: relative; top: 0; }
 
@@ -592,6 +590,8 @@ a.crow-v:hover { color: var(--accent); }
   .hs span { display: none; }
   .hs i { width: 14px; height: 14px; }
   .cal { padding: 1.2rem; }
+  .nutri dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nutri dl > div:first-child { grid-column: 1 / -1; border-right: 0; padding: 0 0 .9rem; border-bottom: 1px solid var(--line); }
   .cal-m { height: 48px; font-size: .6rem; }
   .brief-list div { grid-template-columns: 5.5rem 1fr; }
   .brief-card { padding: 1.4rem; }

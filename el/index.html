@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediterra Mussel Farm | Μύδια από τον Πορθμό του Αρτεμισίου</title>
+    <meta name="description" content="Οικογενειακή μυδοκαλλιέργεια στον Πορθμό του Αρτεμισίου, στη Βόρεια Εύβοια. Μεσογειακά μύδια σε πλωτές γραμμές, σε αρμονία με τη φύση.">
+    <meta name="theme-color" content="#05080D">
+    <link rel="canonical" href="https://mediterramf.com/el">
+    <link rel="alternate" hreflang="en" href="https://mediterramf.com/">
+    <link rel="alternate" hreflang="el" href="https://mediterramf.com/el">
+    <link rel="alternate" hreflang="x-default" href="https://mediterramf.com/">
+    <meta property="og:title" content="Mediterra Mussel Farm | Μύδια από τον Πορθμό του Αρτεμισίου">
+    <meta property="og:description" content="Οικογενειακή μυδοκαλλιέργεια στον Πορθμό του Αρτεμισίου, στη Βόρεια Εύβοια. Μεσογειακά μύδια σε πλωτές γραμμές, σε αρμονία με τη φύση.">
+    <meta property="og:image" content="https://mediterramf.com/images/long-line-system.jpg">
+    <link rel="icon" type="image/png" href="../logo-transparent.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,87.5,400;1,87.5,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../supabase-config.js" defer></script>
+    <script src="../script.js" defer></script>
+</head>
+<body>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+    <a href="#top" class="nav-brand" aria-label="Mediterra, επιστροφή στην αρχή">
+        <img src="../logo-transparent.png" alt="Mediterra Mussel Farm" class="logo-img">
+    </a>
+    <nav class="nav-links" aria-label="Main">
+        <a href="#story">Ιστορία</a>
+        <a href="#origin">Τόπος</a>
+        <a href="#cultivation">Καλλιέργεια</a>
+        <a href="#mussels">Μύδια</a>
+        <a href="#responsibility">Ευθύνη</a>
+        <a href="#careers">Καριέρα</a>
+    </nav>
+    <div class="nav-lang mono"><span aria-current="true">ΕΛ</span><a href="../" lang="en" hreflang="en">EN</a></div>
+    <a href="#contact" class="nav-cta magnetic">Συνεργασία</a>
+    <button class="nav-burger" id="burger" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Mobile">
+        <a href="#story">Ιστορία</a>
+        <a href="#origin">Τόπος</a>
+        <a href="#cultivation">Καλλιέργεια</a>
+        <a href="#mussels">Μύδια</a>
+        <a href="#responsibility">Ευθύνη</a>
+        <a href="#careers">Καριέρα</a>
+        <a href="#contact">Συνεργασία</a>
+    </nav>
+    <div class="menu-foot mono">
+        <a href="../" lang="en">ΕΛ · EN</a>
+        <a href="mailto:mediterramf@gmail.com">mediterramf@gmail.com</a>
+        <a href="tel:+306984092007">+30 698 409 2007</a>
+    </div>
+</div>
+
+<nav class="rail" aria-label="Chapters">
+    <a href="#top" data-target="top"><i></i><span>Mediterra</span></a>
+    <a href="#story" data-target="story"><i></i><span>Ιστορία</span></a>
+    <a href="#origin" data-target="origin"><i></i><span>Τόπος</span></a>
+    <a href="#cultivation" data-target="cultivation"><i></i><span>Καλλιέργεια</span></a>
+    <a href="#mussels" data-target="mussels"><i></i><span>Μύδια</span></a>
+    <a href="#responsibility" data-target="responsibility"><i></i><span>Ευθύνη</span></a>
+    <a href="#contact" data-target="contact"><i></i><span>Συνεργασία</span></a>
+    <a href="#careers" data-target="careers"><i></i><span>Καριέρα</span></a>
+</nav>
+
+<main>
+
+<!-- Entrance: the logo opens like a shell, revealing the hero -->
+<section class="gate" id="top">
+    <div class="gate-stage">
+        <div class="hero">
+            <div class="hero-media"><div class="hero-img"></div></div>
+            <canvas class="hero-currents" id="currents" aria-hidden="true"></canvas>
+            <div class="hero-shade"></div>
+            <div class="hero-inner wrap">
+                <p class="eyebrow mono">Πορθμός Αρτεμισίου · Βόρεια Εύβοια</p>
+                <h1 class="hero-title">
+                    <span class="line"><span style="--i:0">Η θάλασσα είναι</span></span>
+                    <span class="line"><em style="--i:1">μέρος της ζωής μας.</em></span>
+                </h1>
+                <div class="hero-foot">
+                    <p class="hero-lede">Καλλιεργούμε μεσογειακά μύδια στα νερά της Βόρειας Εύβοιας, σε αρμονία με τη φύση.</p>
+                    <div class="hero-ctas">
+                        <a href="#contact" class="btn btn-amber magnetic">Συνεργαστείτε μαζί μας</a>
+                        <a href="#story" class="btn btn-line magnetic">Η ιστορία μας</a>
+                    </div>
+                </div>
+            </div>
+            <dl class="hero-panel mono">
+                <div><dt>Ίδρυση</dt><dd>2022</dd></div>
+                <div><dt>Νερά</dt><dd>Πορθμός Αρτεμισίου</dd></div>
+                <div><dt>Είδος</dt><dd><i>Mytilus galloprovincialis</i></dd></div>
+                <div><dt>Τοπική ώρα</dt><dd><span class="athens-time">--:--</span></dd></div>
+            </dl>
+        </div>
+
+        <div class="pearl" aria-hidden="true"></div>
+        <div class="doors" aria-hidden="true">
+            <div class="door door-l"><div class="half"><img src="../logo-transparent.png" alt=""></div></div>
+            <div class="door door-r"><div class="half"><img src="../logo-transparent.png" alt=""></div></div>
+            <div class="gate-ui">
+                <p class="gate-over mono">Mediterra Mussel Farm · Βόρεια Εύβοια · Ελλάδα</p>
+                <div class="gate-bottom">
+                    <p class="gate-tag">Σε αρμονία με τη φύση.</p>
+                    <a href="#story" class="gate-cue mono">Κάντε scroll για να μπείτε<i></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee">
+        <span class="">Πορθμός Αρτεμισίου</span><b>&middot;</b><span class="outline">Βόρεια Εύβοια</span><b>&middot;</b><span class=""><i>Mytilus galloprovincialis</i></span><b>&middot;</b><span class="outline">Ίδρυση 2022</span><b>&middot;</b><span class="">Σε αρμονία με τη φύση</span><b>&middot;</b>
+        <span class="">Πορθμός Αρτεμισίου</span><b>&middot;</b><span class="outline">Βόρεια Εύβοια</span><b>&middot;</b><span class=""><i>Mytilus galloprovincialis</i></span><b>&middot;</b><span class="outline">Ίδρυση 2022</span><b>&middot;</b><span class="">Σε αρμονία με τη φύση</span><b>&middot;</b>
+    </div>
+</div>
+
+<section class="story" id="story">
+    <div class="wrap">
+        <p class="kicker mono rv">Η ιστορία μας</p>
+        <h2 class="h2 story-h rv">Τα μεγαλώνει η θάλασσα,<br><em>τα φροντίζει μια οικογένεια.</em></h2>
+        <p class="story-text" id="storyText">Η Mediterra Mussel Farm είναι <em>οικογενειακή</em> επιχείρηση υδατοκαλλιέργειας, εξειδικευμένη στα μεσογειακά μύδια. Συνδυάζουμε την πρακτική γνώση, τις σύγχρονες πρακτικές υδατοκαλλιέργειας και μια βαθιά σχέση με το <em>θαλάσσιο περιβάλλον.</em></p>
+        <div class="stats">
+            <div class="stat rv" style="--d:0.00s"><div class="stat-v"><span>2022</span></div><p>Ίδρυση της Mediterra Mussel Farm Ι.Κ.Ε.</p></div>
+            <div class="stat rv" style="--d:0.08s"><div class="stat-v"><span class="count" data-to="1">0</span><small>είδος</small></div><p><i>Mytilus galloprovincialis</i></p></div>
+            <div class="stat rv" style="--d:0.16s"><div class="stat-v"><span class="count" data-to="0">0</span><small>ζωοτροφές</small></div><p>Τα μύδια φιλτράρουν τη θάλασσα</p></div>
+            <div class="stat rv" style="--d:0.24s"><div class="stat-v"><span class="count" data-to="100">0</span><small>μ.</small></div><p>Ανάμεσα στους τσιμεντόλιθους κάθε γραμμής</p></div>
+        </div>
+        <a href="#origin" class="link-arr rv">Πού καλλιεργούμε <svg width="18" height="8" viewBox="0 0 18 8" fill="none" aria-hidden="true"><path d="M0 4H16M13 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+</section>
+
+<section class="essay" id="essay" aria-label="Μια μέρα στο νερό, φωτογραφικό δοκίμιο">
+    <div class="wrap essay-head">
+        <p class="kicker mono rv">Φωτογραφικό δοκίμιο</p>
+        <h2 class="h2 rv">Μια μέρα<br><em>στο νερό.</em></h2>
+        <p class="lead rv">Οκτώ φωτογραφίες από τη μονάδα μας στη Βόρεια Εύβοια. Συνεχίστε προς τα κάτω.</p>
+    </div>
+    <div class="essay-track" id="essayTrack" style="--n:8">
+        <div class="essay-stage" id="essayStage">
+            <ol class="essay-index mono" aria-hidden="true">
+                <li><span>01</span><i></i><em>Η ακτή</em></li>
+                <li><span>02</span><i></i><em>Ο κόλπος</em></li>
+                <li><span>03</span><i></i><em>Οι γραμμές</em></li>
+                <li><span>04</span><i></i><em>Ο γόνος</em></li>
+                <li><span>05</span><i></i><em>Οι αρμαθιές</em></li>
+                <li><span>06</span><i></i><em>Το μύδι</em></li>
+                <li><span>07</span><i></i><em>Η ακτογραμμή</em></li>
+                <li><span>08</span><i></i><em>Η μονάδα</em></li>
+            </ol>
+            <div class="essay-slides">
+                <figure class="g-cell" data-glow="#8FD3DE">
+                    <div class="g-frame"><img class="g-img" src="../images/shore.jpg" alt="Πρώτο φως στα βράχια πάνω από τη μονάδα" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[01/08]</b><span>Η ακτή</span><small>Πρώτο φως στα βράχια πάνω από τη μονάδα.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="../images/bay-through-trees.jpg" alt="Οι σημαδούρες μας στον κόλπο, ανάμεσα από τα δέντρα" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[02/08]</b><span>Ο κόλπος</span><small>Οι σημαδούρες μας, ανάμεσα από τα δέντρα.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#5B8DEF">
+                    <div class="g-frame"><img class="g-img" src="../images/long-lines.jpg" alt="Σειρές από μπλε σημαδούρες που κρατούν τις πλωτές γραμμές" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[03/08]</b><span>Οι γραμμές</span><small>Σειρές από σημαδούρες κρατούν τις γραμμές.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="../images/spat.jpg" alt="Γόνος, μικρά μύδια, πυκνά προσκολλημένα σε σχοινιά συλλογής που ανασύρονται από τη θάλασσα" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[04/08]</b><span>Ο γόνος</span><small>Μικρά μύδια, ο γόνος, προσκολλημένα στα σχοινιά συλλογής.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#E9A23B">
+                    <div class="g-frame"><img class="g-img" src="../images/mussel-socks.jpg" alt="Νεαρά μύδια σε διχτυωτές κάλτσες κρεμασμένες στα ανοιχτά νερά" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[05/08]</b><span>Οι αρμαθιές</span><small>Τα νεαρά μύδια μεγαλώνουν σε διχτυωτές κάλτσες, κρεμασμένα στα ανοιχτά νερά.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#E9A23B">
+                    <div class="g-frame"><img class="g-img" src="../images/mussels.jpg" alt="Ανοιχτά μεσογειακά μύδια σε μια παλάμη, φρέσκα από την αρμαθιά" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[06/08]</b><span>Το μύδι</span><small><i>Mytilus galloprovincialis</i>, φρέσκο από την αρμαθιά.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#8FD3DE">
+                    <div class="g-frame"><img class="g-img" src="../images/coast.jpg" alt="Η πλατφόρμα εργασίας μας στον όρμο, ανάμεσα στα βράχια" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[07/08]</b><span>Η ακτογραμμή</span><small>Η πλατφόρμα εργασίας μας στον όρμο.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="../images/farm-across-the-bay.jpg" alt="Η μονάδα, απέναντι στον κόλπο" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[08/08]</b><span>Η μονάδα</span><small>Η μονάδα, απέναντι στον κόλπο.</small></figcaption>
+                </figure>
+            </div>
+            <div class="essay-bar"><i></i></div>
+            <a href="#origin" class="skip mono">Παράλειψη φωτογραφιών &darr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="origin" id="origin">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+        <p class="kicker mono rv">Ο τόπος μας · Πορθμός Αρτεμισίου</p>
+        <h2 class="h2 origin-h rv">Νερά με ιστορία.<br>Αυτά τα νερά έζησαν το <em>480 π.Χ.</em></h2>
+        <div class="origin-copy">
+            <p class="lead-lg rv" style="--d:0.00s">Ανάμεσα στα βουνά της ηπειρωτικής Ελλάδας και τις βόρειες ακτές της Εύβοιας απλώνεται ο Πορθμός του Αρτεμισίου, εκεί όπου η φύση, η ιστορία και η θάλασσα συναντιούνται.</p>
+            <p class="lead rv" style="--d:0.06s">Αυτά τα νερά έζησαν τις ναυμαχίες του 480 π.Χ. και έκρυψαν για αιώνες σπουδαία έργα της αρχαίας ελληνικής τέχνης, ανάμεσά τους τον Θεό του Αρτεμισίου και τον περίφημο Αναβάτη του Αρτεμισίου.</p>
+            <p class="lead rv" style="--d:0.12s">Σήμερα είναι κομμάτι της καθημερινότητάς μας. Εδώ μεγαλώνει η ιστορία μας.</p>
+        </div>
+
+        <div class="eras rv" id="eras">
+            <div class="eras-list">
+                <p class="eras-sub">Ό,τι κράτησε η θάλασσα και ό,τι δίνει ακόμη η γη.</p>
+                <p class="mono eras-hint">Επιλέξτε μια στιγμή</p>
+                <div role="tablist" aria-label="Ό,τι κράτησε η θάλασσα και ό,τι δίνει ακόμη η γη.">
+                    <button class="era" role="tab" id="era-t0" aria-controls="era-p0" aria-selected="true" tabindex="0"><span class="era-y">480 π.Χ.</span><span class="era-t">Η ναυμαχία του Αρτεμισίου</span><span class="era-d">Η ναυμαχία του 480 π.Χ., την ίδια εποχή με τις Θερμοπύλες. Σήμερα ο πορθμός είναι εκεί όπου μεγαλώνουν τα μύδιά μας.</span></button>
+                    <button class="era" role="tab" id="era-t1" aria-controls="era-p1" aria-selected="false" tabindex="-1"><span class="era-y">περ. 460 π.Χ.</span><span class="era-t">Ο Θεός του Αρτεμισίου</span><span class="era-d">Χάλκινο, περ. 460 π.Χ.: Δίας ή Ποσειδώνας, ανασύρθηκε από τη θάλασσα στο ακρωτήριο Αρτεμίσιο.</span></button>
+                    <button class="era" role="tab" id="era-t2" aria-controls="era-p2" aria-selected="false" tabindex="-1"><span class="era-y">1928-37</span><span class="era-t">Ο Αναβάτης του Αρτεμισίου</span><span class="era-d">Χάλκινο, περ. 150-140 π.Χ., από το αρχαίο ναυάγιο στο ακρωτήριο Αρτεμίσιο. Ανελκύστηκε μεταξύ 1928 και 1937, εν μέρει κοντά στους Ωρεούς.</span></button>
+                    <button class="era" role="tab" id="era-t3" aria-controls="era-p3" aria-selected="false" tabindex="-1"><span class="era-y">Αρχαιότητα</span><span class="era-t">Λουτρά Αιδηψού</span><span class="era-d">Πάνω από 80 θερμές πηγές, γνωστές από την αρχαιότητα. Τις μελέτησε ο Αριστοτέλης.</span></button>
+                </div>
+                <p class="mono museum">Και τα δύο χάλκινα βρίσκονται στο Εθνικό Αρχαιολογικό Μουσείο, Αθήνα.</p>
+            </div>
+            <div class="eras-view">
+                <figure class="era-fig is-on" role="tabpanel" id="era-p0" aria-labelledby="era-t0"><div class="era-frame"><img class="location-img" src="../images/farm-across-the-bay.jpg" alt="Ο πορθμός σήμερα, από τη μονάδα μας" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Ο πορθμός σήμερα, από τη μονάδα μας</span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p1" aria-labelledby="era-t1"><div class="era-frame"><img class="era-img" src="../images/god-of-artemision.jpg" alt="Ο Θεός του Αρτεμισίου" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Ο Θεός του Αρτεμισίου</span><span class="credit">Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Artemision_Bronze_-_National_Archaeological_Museum,_Athens_by_Joy_of_Museum.jpg">Joyofmuseums</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p2" aria-labelledby="era-t2"><div class="era-frame"><img class="era-img fit" src="../images/jockey-of-artemision.jpg" alt="Ο Αναβάτης του Αρτεμισίου" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Ο Αναβάτης του Αρτεμισίου</span><span class="credit">Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Bronze_statue_of_a_horse_and_young_jockey_at_the_National_Archaeological_Museum_of_Athens_on_18_September_2018.jpg">George E. Koronaios</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p3" aria-labelledby="era-t3"><div class="era-frame"><img class="era-img fit" src="../images/loutra-aidipsou.jpg" alt="Θερμή πηγή στα Λουτρά Αιδηψού" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Θερμή πηγή στα Λουτρά Αιδηψού</span><span class="credit">Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Water_spring_in_Aidipsos_Evia_Greece.jpg">Jebulon</a> · CC0</span></figcaption></figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cultivation" id="cultivation">
+    <div class="wrap">
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Η καλλιέργειά μας</p>
+                <h2 class="h2 rv">Χωρίς ζωοτροφές.<br><em>Μόνο η θάλασσα.</em></h2>
+            </div>
+            <p class="lead rv">Κρεμασμένα σε πλωτές γραμμές στα ανοιχτά νερά, τα μύδιά μας φιλτράρουν το φυσικό φυτοπλαγκτόν, από μια μικροσκοπική προνύμφη μέχρι μια αρμαθιά φορτωμένη μύδια.</p>
+        </div>
+
+        <figure class="diagram rv" id="diagram">
+            <div class="diagram-frame">
+                <img src="../images/long-line-system.jpg" alt="Εικονογράφηση του συστήματος πλωτών γραμμών της Mediterra: σημαδούρες στην επιφάνεια, οριζόντια κύρια γραμμή με κρεμαστές αρμαθιές μυδιών και δύο τσιμεντόλιθοι αγκύρωσης στον βυθό, σε απόσταση 100 μέτρων" loading="lazy" decoding="async">
+                <button class="hs" style="left:25.2%;top:28.5%" data-hs="0" aria-pressed="false" aria-label="Σημαδούρες"><i></i><span class="mono">Σημαδούρες</span></button>
+                <button class="hs" style="left:62%;top:41.6%" data-hs="1" aria-pressed="false" aria-label="Κύρια γραμμή"><i></i><span class="mono">Κύρια γραμμή</span></button>
+                <button class="hs is-on" style="left:46.8%;top:56%" data-hs="2" aria-pressed="true" aria-label="Αρμαθιές"><i></i><span class="mono">Αρμαθιές</span></button>
+                <button class="hs" style="left:10.3%;top:77%" data-hs="3" aria-pressed="false" aria-label="Τσιμεντόλιθοι"><i></i><span class="mono">Τσιμεντόλιθοι</span></button>
+            </div>
+            <figcaption class="diagram-cap">
+                <p class="mono"><span>Το σύστημα πλωτών γραμμών</span><span class="dim">Πατήστε τα σημεία στο διάγραμμα</span></p>
+                <div class="hs-panel" aria-live="polite">
+                    <p class=""><b>Σημαδούρες</b>Οι σημαδούρες στην επιφάνεια κρατούν τη γραμμή.</p>
+                    <p class=""><b>Κύρια γραμμή</b>Μια οριζόντια γραμμή απλώνεται ανάμεσα στις σημαδούρες, λίγο κάτω από την επιφάνεια.</p>
+                    <p class="is-on"><b>Αρμαθιές</b>Οι αρμαθιές κρέμονται από την κύρια γραμμή στα ανοιχτά νερά, όπου τα μύδια τρέφονται φιλτράροντας τη θάλασσα.</p>
+                    <p class=""><b>Τσιμεντόλιθοι</b>Δύο τσιμεντόλιθοι στον βυθό, σε απόσταση 100 μέτρων, κρατούν το σύστημα στη θέση του.</p>
+                </div>
+            </figcaption>
+        </figure>
+    </div>
+
+    <div class="wrap journey-head">
+        <p class="kicker mono rv">Το ταξίδι · οκτώ στάδια</p>
+        <h2 class="h2 rv">Από την προνύμφη<br><em>στη γεμάτη αρμαθιά.</em></h2>
+    </div>
+    <div class="descent-track" id="descentTrack" style="--n:8">
+        <div class="descent-sticky">
+            <div class="wrap descent-grid">
+                <div class="descent-visual">
+                    <img src="../images/mussel-socks.jpg" alt="Αρμαθιές μυδιών κρεμασμένες στο νερό, στη μονάδα" class="method-img" loading="lazy" decoding="async">
+                    <div class="descent-tint"></div>
+                    <svg class="rope" viewBox="0 0 120 520" aria-hidden="true">
+                        <line x1="60" y1="0" x2="60" y2="520" class="rope-line"/>
+                        <line x1="60" y1="0" x2="60" y2="520" class="rope-fill"/>
+                        <g class="clusters" id="clusters"></g>
+                    </svg>
+                    <div class="descent-meter mono"><span id="stageNum">01</span><i>/ 08</i></div>
+                    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <ol class="descent-steps">
+                    <li class="dstep is-on"><p class="mono">Στάδιο 01</p><h3>Φυσική αναπαραγωγή</h3><p>Τα ενήλικα μύδια απελευθερώνουν ωάρια και σπέρμα στο θαλασσινό νερό· η γονιμοποίηση γίνεται φυσικά.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 02</p><h3>Ανάπτυξη προνυμφών</h3><p>Οι μικροσκοπικές προνύμφες αναπτύσσονται και παρασύρονται στη στήλη του νερού πριν εγκατασταθούν.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 03</p><h3>Φυσική συλλογή γόνου</h3><p>Τα νεαρά μύδια εγκαθίστανται στα σχοινιά συλλογής και προσκολλώνται με τα βυσσικά νημάτια.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 04</p><h3>Προετοιμασία και διαλογή</h3><p>Ο γόνος συλλέγεται, διαχωρίζεται και προετοιμάζεται για την καλλιέργεια.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 05</p><h3>Τοποθέτηση</h3><p>Τα μύδια τοποθετούνται στις δομές καλλιέργειας για να συνεχίσουν να μεγαλώνουν.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 06</p><h3>Φυσική ανάπτυξη</h3><p>Τα μύδια φιλτράρουν το φυσικό φυτοπλαγκτόν και τα αιωρούμενα οργανικά σωματίδια· δεν χρειάζονται ζωοτροφές.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 07</p><h3>Παρακολούθηση και συντήρηση</h3><p>Παρακολουθούνται η ανάπτυξη, η κατάσταση, η πυκνότητα και ο εξοπλισμός.</p></li>
+                    <li class="dstep"><p class="mono">Στάδιο 08</p><h3>Συγκομιδή</h3><p>Τα εμπορεύσιμα μύδια συλλέγονται και προετοιμάζονται για την κατάλληλη αλυσίδα εφοδιασμού.</p></li>
+                </ol>
+            </div>
+            <div class="descent-bar wrap"><i></i></div>
+            <a href="#mussels" class="skip mono">Παράλειψη σταδίων &darr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="mussels" id="mussels">
+    <div class="wrap mussels-grid">
+        <figure class="mussels-photo rv">
+            <img src="../images/mussels.jpg" alt="Ανοιχτά μεσογειακά μύδια σε μια παλάμη, πάνω από τη θάλασσα" loading="lazy" decoding="async">
+        </figure>
+        <div class="mussels-copy">
+            <p class="kicker mono rv">Τα μύδια μας</p>
+            <h2 class="h2 rv">Ένα είδος.<br><em>Το μεσογειακό μύδι.</em></h2>
+            <p class="species rv"><i>Mytilus galloprovincialis</i></p>
+            <p class="lead rv">Καλλιεργούνται φυσικά στα ελληνικά νερά· τα μύδιά μας μεγαλώνουν μέσα από τις φυσικές διεργασίες του θαλάσσιου οικοσυστήματος.</p>
+            <ul class="tags rv"><li>Ελλάδα</li><li>Θαλάσσια υδατοκαλλιέργεια</li><li>Πλωτές γραμμές (long-line)</li><li>Ζωντανά μύδια</li></ul>
+
+            <div class="cal rv" id="cal">
+                <div class="cal-head"><h3>Περίοδος συγκομιδής</h3><span class="mono">Μάιος έως Οκτώβριος, ίσως και Νοέμβριος</span></div>
+                <div class="cal-months" role="list">
+                    <button class="cal-m" role="listitem" data-s="out" data-m="0" aria-label="Ιανουάριος">Ι</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="1" aria-label="Φεβρουάριος">Φ</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="2" aria-label="Μάρτιος">Μ</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="3" aria-label="Απρίλιος">Α</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="4" aria-label="Μάιος">Μ</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="5" aria-label="Ιούνιος">Ι</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="6" aria-label="Ιούλιος">Ι</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="7" aria-label="Αύγουστος">Α</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="8" aria-label="Σεπτέμβριος">Σ</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="9" aria-label="Οκτώβριος">Ο</button>
+                    <button class="cal-m" role="listitem" data-s="maybe" data-m="10" aria-label="Νοέμβριος">Ν</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="11" aria-label="Δεκέμβριος">Δ</button>
+                </div>
+                <p class="cal-info" id="calInfo" aria-live="polite">Εξαρτάται από τις φυσικές συνθήκες ανάπτυξης.</p>
+                <a href="#contact" class="link-arr">Ρωτήστε για διαθεσιμότητα <svg width="18" height="8" viewBox="0 0 18 8" fill="none" aria-hidden="true"><path d="M0 4H16M13 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="responsibility" id="responsibility">
+    <div class="wrap">
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Ευθύνη</p>
+                <h2 class="h2 rv">Η ευθύνη μας<br><em>ξεκινά από τη θάλασσα.</em></h2>
+            </div>
+            <p class="lead rv">Η θάλασσα δεν είναι απλώς ο τόπος της δουλειάς μας. Είναι το περιβάλλον που κάνει τη δουλειά μας δυνατή. Η ζωή σε αρμονία με τη φύση είναι καθημερινή πρακτική.</p>
+        </div>
+        <div class="pillars rv">
+            <button class="pillar is-open" type="button"><span class="mono">&#9679; Η θάλασσα</span><h3>Σεβασμός</h3><p>Για το θαλάσσιο περιβάλλον και τις φυσικές συνθήκες ανάπτυξης.</p></button>
+            <button class="pillar" type="button"><span class="mono">&#9679; Το προϊόν</span><h3>Φροντίδα</h3><p>Προσεκτική καλλιέργεια, υπεύθυνος χειρισμός και ιχνηλασιμότητα.</p></button>
+            <button class="pillar" type="button"><span class="mono">&#9679; Οι άνθρωποι</span><h3>Οικογένεια</h3><p>Οικογενειακή γνώση, αφοσίωση και υπεύθυνες επαγγελματικές σχέσεις.</p></button>
+        </div>
+    </div>
+</section>
+
+<section class="partner" id="contact">
+    <div class="wrap">
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Συνεργασίες</p>
+                <h2 class="h2 rv">Ας μεγαλώσουμε<br><em>μαζί.</em></h2>
+            </div>
+            <p class="lead rv">Συνεργαζόμαστε με εγκεκριμένα κέντρα αποστολής και μεταποίησης, χονδρεμπόρους θαλασσινών, εισαγωγείς, εξαγωγείς και διανομείς. Η λιανική, η εστίαση και τα ξενοδοχεία εξυπηρετούνται μέσω εγκεκριμένων συνεργασιών.</p>
+        </div>
+
+        <div class="composer rv">
+            <form class="form" id="partnerForm" data-form="partnership" novalidate>
+                <div class="field-row">
+                    <label class="field"><span>Επωνυμία εταιρείας <i aria-hidden="true">*</i></span><input name="company" type="text" required autocomplete="organization"><em class="err" aria-live="polite"></em></label>
+                    <label class="field"><span>Χώρα</span><input name="country" type="text" autocomplete="country-name"></label>
+                </div>
+                <label class="field"><span>Επαγγελματικό email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
+                <fieldset>
+                    <legend class="mono">Τύπος επιχείρησης</legend>
+                    <div class="chips">
+                        <label><input type="radio" name="business_type" value="Χονδρέμπορος" checked><span>Χονδρέμπορος</span></label>
+                        <label><input type="radio" name="business_type" value="Εισαγωγέας"><span>Εισαγωγέας</span></label>
+                        <label><input type="radio" name="business_type" value="Κέντρο αποστολής"><span>Κέντρο αποστολής</span></label>
+                        <label><input type="radio" name="business_type" value="Μεταποιητής"><span>Μεταποιητής</span></label>
+                        <label><input type="radio" name="business_type" value="Λιανική"><span>Λιανική</span></label>
+                        <label><input type="radio" name="business_type" value="Εστίαση / ξενοδοχεία"><span>Εστίαση / ξενοδοχεία</span></label>
+                        <label><input type="radio" name="business_type" value="Άλλο"><span>Άλλο</span></label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="mono">Εκτιμώμενος εβδομαδιαίος όγκος &nbsp;<output id="volOut">500 kg</output></legend>
+                    <input type="range" id="vol" name="weekly_volume_kg" min="50" max="5000" step="50" value="500" aria-label="Εκτιμώμενος εβδομαδιαίος όγκος">
+                    <div class="range-scale mono"><span>50 kg</span><span>5,000 kg</span></div>
+                </fieldset>
+                <label class="field"><span>Επιπλέον απαιτήσεις</span><textarea name="requirements" rows="3" placeholder="Τόπος παράδοσης, προδιαγραφές, ανάγκες συνεργασίας"></textarea></label>
+                <label class="check"><input name="consent" type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την απάντηση σε αυτό το αίτημα.</span><em class="err" aria-live="polite"></em></label>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-amber magnetic">Αποστολή αιτήματος</button>
+                    <p class="form-note">Ανοίγει το πρόγραμμα email σας με όλα συμπληρωμένα. Τίποτα δεν αποστέλλεται μέχρι να πατήσετε αποστολή.</p>
+                </div>
+            </form>
+
+            <aside class="brief" aria-live="polite">
+                <div class="brief-card">
+                    <p class="mono brief-top"><span>Το αίτημά σας</span><span class="brief-date" id="briefDate"></span></p>
+                    <dl class="brief-list mono" id="briefList"></dl>
+                </div>
+            </aside>
+        </div>
+
+        <div class="contact-rows">
+            <div class="crow rv" style="--d:0.00s"><span class="mono">Email</span><a href="mailto:mediterramf@gmail.com" class="crow-v">mediterramf@gmail.com</a><button class="copy mono" type="button" data-copy="mediterramf@gmail.com">Αντιγραφή</button></div>
+            <div class="crow rv" style="--d:0.06s"><span class="mono">Τηλέφωνο</span><a href="tel:+306984092007" class="crow-v">+30 698 409 2007</a><button class="copy mono" type="button" data-copy="+306984092007">Αντιγραφή</button></div>
+            <div class="crow rv" style="--d:.12s"><span class="mono">Μονάδα</span><span class="crow-v">Πορθμός Αρτεμισίου, Βόρεια Εύβοια</span><span class="mono crow-aside">Τοπική ώρα <b class="athens-time">--:--</b></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="careers" id="careers">
+    <div class="wrap careers-grid">
+        <div class="careers-copy">
+            <p class="kicker mono rv">Δουλέψτε μαζί μας</p>
+            <h2 class="h2 rv">Ελάτε μαζί μας<br><em>στη θάλασσα.</em></h2>
+            <p class="lead rv">Χαιρόμαστε πάντα να γνωρίζουμε ανθρώπους που αγαπούν τη θάλασσα και θέλουν να δουλέψουν μαζί της. Στείλτε μας το βιογραφικό σας και λίγα λόγια για εσάς. Κρατάμε τις αιτήσεις στο αρχείο μας και θα επικοινωνήσουμε μαζί σας όταν ανοίξει κατάλληλη θέση.</p>
+            <figure class="careers-photo rv"><img src="../images/coast.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+        <form class="form form-card rv" id="careersForm" data-form="careers" novalidate>
+            <div class="field-row">
+                <label class="field"><span>Ονοματεπώνυμο <i aria-hidden="true">*</i></span><input name="full_name" type="text" required autocomplete="name"><em class="err" aria-live="polite"></em></label>
+                <label class="field"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
+            </div>
+            <label class="field"><span>Τηλέφωνο (προαιρετικά)</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <fieldset>
+                <legend class="mono">Τι είδους εργασία σας ενδιαφέρει;</legend>
+                <div class="chips">
+                    <label><input type="radio" name="interest" value="Εργασία στη μονάδα και στη θάλασσα" checked><span>Εργασία στη μονάδα και στη θάλασσα</span></label>
+                    <label><input type="radio" name="interest" value="Εποχική εργασία (Μάιος έως Οκτώβριος)"><span>Εποχική εργασία (Μάιος έως Οκτώβριος)</span></label>
+                    <label><input type="radio" name="interest" value="Γραφείο και πωλήσεις"><span>Γραφείο και πωλήσεις</span></label>
+                    <label><input type="radio" name="interest" value="Άλλο"><span>Άλλο</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>Λίγα λόγια για εσάς</span><textarea name="about" rows="3"></textarea></label>
+            <div class="cv-note"><span class="mono">Το βιογραφικό σας</span><p>Επισυνάψτε το (PDF ή Word, έως 5 MB) στο email που θα ανοίξει.</p></div>
+            <!-- When Supabase is set up, replace the note above with: <input name="cv" type="file" accept=".pdf,.doc,.docx"> (see README "forms") -->
+            <label class="check"><input name="consent" type="checkbox" required><span>Συμφωνώ να διατηρήσει η Mediterra Mussel Farm το βιογραφικό και τα στοιχεία μου, ώστε να εξεταστώ για τρέχουσες και μελλοντικές θέσεις.</span><em class="err" aria-live="polite"></em></label>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-amber magnetic">Αποστολή αίτησης</button>
+                <p class="form-note">Ανοίγει το πρόγραμμα email σας με όλα συμπληρωμένα. Τίποτα δεν αποστέλλεται μέχρι να πατήσετε αποστολή.</p>
+            </div>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-top">
+        <div class="footer-brand">
+            <img src="../logo-transparent.png" alt="Mediterra Mussel Farm" class="footer-logo">
+        </div>
+        <nav class="footer-nav mono" aria-label="Footer">
+            <a href="#story">Ιστορία</a>
+            <a href="#origin">Τόπος</a>
+            <a href="#cultivation">Καλλιέργεια</a>
+            <a href="#mussels">Μύδια</a>
+            <a href="#responsibility">Ευθύνη</a>
+            <a href="#careers">Καριέρα</a>
+            <a href="#contact">Συνεργασία</a>
+            <a href="../insights.html">Insights (στα αγγλικά)</a>
+            <a href="../" lang="en">EN</a>
+        </nav>
+        <a href="#top" class="to-top mono magnetic">Πίσω στην επιφάνεια &uarr;</a>
+    </div>
+    <p class="footer-word">Σε αρμονία<br><em>με τη φύση.</em></p>
+    <div class="wrap footer-base mono">
+        <span>MEDITERRA MUSSEL FARM Ι.Κ.Ε. · Χαλκίδα</span>
+        <span>&copy; 2026</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,14 +1,45 @@
 // ================================================================
-// MEDITERRA — site interactions
-// Every block checks for its own elements, so this file also runs
-// on insights.html.
+// MEDITERRA — site interactions (English + Greek)
+// Every block checks for its own elements, so this file also runs on
+// el/index.html and insights.html.
 // ================================================================
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const reduced  = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePtr  = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const LANG = (document.documentElement.lang || 'en').startsWith('el') ? 'el' : 'en';
+const EMAIL = 'mediterramf@gmail.com';
+
+const T = {
+    en: {
+        copied: 'Copied to clipboard', copyFail: 'Copy failed', copy: 'Copy', copiedBtn: 'Copied',
+        opening: 'Opening your email app', notGiven: 'not given',
+        errCompany: 'Please add your company name.', errName: 'Please add your full name.',
+        errEmail: 'Please add a valid email address.', errConsent: 'Please tick the box to continue.',
+        bCompany: 'Company', bCountry: 'Country', bType: 'Type', bVolume: 'Volume', bEmail: 'Email', bNotes: 'Notes', perWeek: '/ week',
+        pSubject: (c, t) => `Partnership enquiry: ${c} (${t})`,
+        pBody: r => `Hello Mediterra,\n\nWe would like to discuss a partnership.\n\nCompany: ${r.company}\nCountry: ${r.country}\nBusiness type: ${r.type}\nEstimated weekly volume: ${r.volume}\nEmail: ${r.email}\n\nAdditional requirements:\n${r.notes}\n\nKind regards,`,
+        cSubject: (n, i) => `Job application: ${n} (${i})`,
+        cBody: r => `Hello Mediterra,\n\nI would like to apply to work with you.\n\nName: ${r.name}\nEmail: ${r.email}\nPhone: ${r.phone}\nInterested in: ${r.interest}\n\nAbout me:\n${r.about}\n\nMy CV is attached.\n\nKind regards,\n${r.name}`,
+        calIn: 'In season', calMaybe: 'Possible, depending on conditions', calOut: 'Out of season',
+        calNow: (m, s) => `It's ${m} now: ${s.toLowerCase()}.`, calNext: ' The next harvest starts in May.',
+    },
+    el: {
+        copied: 'Αντιγράφηκε', copyFail: 'Η αντιγραφή απέτυχε', copy: 'Αντιγραφή', copiedBtn: 'Αντιγράφηκε',
+        opening: 'Ανοίγει το πρόγραμμα email σας', notGiven: 'δεν δόθηκε',
+        errCompany: 'Συμπληρώστε την επωνυμία της εταιρείας.', errName: 'Συμπληρώστε το ονοματεπώνυμό σας.',
+        errEmail: 'Συμπληρώστε ένα έγκυρο email.', errConsent: 'Επιλέξτε το πλαίσιο για να συνεχίσετε.',
+        bCompany: 'Εταιρεία', bCountry: 'Χώρα', bType: 'Τύπος', bVolume: 'Όγκος', bEmail: 'Email', bNotes: 'Σημειώσεις', perWeek: '/ εβδομάδα',
+        pSubject: (c, t) => `Αίτημα συνεργασίας: ${c} (${t})`,
+        pBody: r => `Καλησπέρα σας,\n\nΘα θέλαμε να συζητήσουμε μια συνεργασία.\n\nΕταιρεία: ${r.company}\nΧώρα: ${r.country}\nΤύπος επιχείρησης: ${r.type}\nΕκτιμώμενος εβδομαδιαίος όγκος: ${r.volume}\nEmail: ${r.email}\n\nΕπιπλέον απαιτήσεις:\n${r.notes}\n\nΜε εκτίμηση,`,
+        cSubject: (n, i) => `Αίτηση εργασίας: ${n} (${i})`,
+        cBody: r => `Καλησπέρα σας,\n\nΘα ήθελα να κάνω αίτηση για εργασία.\n\nΟνοματεπώνυμο: ${r.name}\nEmail: ${r.email}\nΤηλέφωνο: ${r.phone}\nΜε ενδιαφέρει: ${r.interest}\n\nΛίγα λόγια για εμένα:\n${r.about}\n\nΕπισυνάπτω το βιογραφικό μου.\n\nΜε εκτίμηση,\n${r.name}`,
+        calIn: 'Εντός περιόδου', calMaybe: 'Πιθανό, ανάλογα με τις συνθήκες', calOut: 'Εκτός περιόδου',
+        calNow: (m, s) => `Τώρα είναι ${m}: ${s.toLowerCase()}.`, calNext: ' Η επόμενη συγκομιδή ξεκινά τον Μάιο.',
+    },
+}[LANG];
 
 // ── Admin images (Supabase → localStorage fallback) ───────────
 // supabase-config.js declares `let supabaseClient`, a global lexical
@@ -40,24 +71,20 @@ function applyLocalConfig() {
 async function loadAdminData() {
     applyLocalConfig();
     const client = getSupabase();
-    if (client) {
-        try {
-            const { data, error } = await client.from('site_images').select('*').eq('is_active', true);
-            if (error) throw error;
-            if (data && data.length) {
-                const cfg = { images: { gallery: [] } };
-                data
-                    .slice()
-                    .sort((a, b) => (parseInt(a.image_type.split('-')[1], 10) || 0) - (parseInt(b.image_type.split('-')[1], 10) || 0))
-                    .forEach(r => {
-                        if (r.image_type.startsWith('gallery-')) cfg.images.gallery.push({ src: r.image_url, alt: r.alt_text });
-                        else cfg.images[r.image_type] = r.image_url;
-                    });
-                applyImages(cfg);
-                return;
-            }
-        } catch (e) { console.warn('Supabase load:', e); }
-    }
+    if (!client) return;
+    try {
+        const { data, error } = await client.from('site_images').select('*').eq('is_active', true);
+        if (error) throw error;
+        if (!data?.length) return;
+        const cfg = { images: { gallery: [] } };
+        data.slice()
+            .sort((a, b) => (parseInt(a.image_type.split('-')[1], 10) || 0) - (parseInt(b.image_type.split('-')[1], 10) || 0))
+            .forEach(r => {
+                if (r.image_type.startsWith('gallery-')) cfg.images.gallery.push({ src: r.image_url, alt: r.alt_text });
+                else cfg.images[r.image_type] = r.image_url;
+            });
+        applyImages(cfg);
+    } catch (e) { console.warn('Supabase load:', e); }
 }
 
 function applyImages(cfg) {
@@ -92,7 +119,7 @@ function toast(msg) {
     t.textContent = msg;
     t.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('is-on'), 2200);
+    toastTimer = setTimeout(() => t.classList.remove('is-on'), 2400);
 }
 
 async function copyText(text) {
@@ -107,30 +134,37 @@ async function copyText(text) {
     }
 }
 
-// ── Preloader ─────────────────────────────────────────────────
+// ── Gate: the logo opens like a shell door ────────────────────
+// First visit per session: scroll parts the doors. Repeat visits and
+// reduced motion skip straight to the hero.
 
-function initLoader() {
-    const loader = $('#loader');
+function initGate() {
+    const gate = $('.gate');
     const ready = () => document.body.classList.add('is-ready');
-    if (!loader) { ready(); return; }
+    if (!gate) { ready(); return null; }
+    const stage = $('.gate-stage', gate);
+    const html = document.documentElement;
 
     let seen = false;
-    try { seen = sessionStorage.getItem('mf_seen') === '1'; sessionStorage.setItem('mf_seen', '1'); } catch (_) {}
-
-    if (seen || reduced) { loader.classList.add('gone'); ready(); return; }
-
-    const num = $('#loaderNum'), bar = $('#loaderBar');
-    const dur = 1500, t0 = performance.now();
-    (function tick(now) {
-        const p = clamp((now - t0) / dur);
-        const e = 1 - Math.pow(1 - p, 3);
-        num.textContent = String(Math.round(e * 100)).padStart(2, '0');
-        bar.style.transform = `scaleX(${e})`;
-        if (p < 1) return requestAnimationFrame(tick);
-        loader.classList.add('done');
+    try { seen = sessionStorage.getItem('mf_gate') === '1'; } catch (_) {}
+    if (seen || reduced) {
+        html.classList.add('gate-open');
+        stage.style.setProperty('--g', 1);
         ready();
-        setTimeout(() => loader.classList.add('gone'), 1150);
-    })(t0);
+        return null;
+    }
+
+    html.classList.add('at-gate');
+    let done = false;
+    return () => {
+        const dist = (gate.offsetHeight - innerHeight) * .8;
+        const g = clamp(dist > 0 ? scrollY / dist : 1);
+        stage.style.setProperty('--g', g.toFixed(4));
+        stage.style.setProperty('--pearl', Math.sin(Math.PI * clamp(g * 1.15)).toFixed(3));
+        if (g > .7) ready();
+        html.classList.toggle('at-gate', g < .85);
+        if (g >= 1 && !done) { done = true; try { sessionStorage.setItem('mf_gate', '1'); } catch (_) {} }
+    };
 }
 
 // ── Cursor + magnetic buttons ─────────────────────────────────
@@ -141,7 +175,6 @@ function initCursor() {
     if (!cur) return;
     document.documentElement.classList.add('has-cursor');
 
-    // Hidden until the first real mouse move, so it never parks mid-screen
     let x = -100, y = -100, cx = x, cy = y, seen = false;
     cur.classList.add('is-hidden');
     addEventListener('mousemove', e => {
@@ -149,7 +182,7 @@ function initCursor() {
         if (!seen) { seen = true; cx = x; cy = y; cur.classList.remove('is-hidden'); }
     }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
-    document.addEventListener('mouseenter', () => cur.classList.remove('is-hidden'));
+    document.addEventListener('mouseenter', () => { if (seen) cur.classList.remove('is-hidden'); });
     (function loop() {
         cx += (x - cx) * .2; cy += (y - cy) * .2;
         cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
@@ -167,14 +200,13 @@ function initCursor() {
     $$('.magnetic').forEach(el => {
         el.addEventListener('mousemove', e => {
             const r = el.getBoundingClientRect();
-            const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-            el.style.transform = `translate(${dx * .22}px, ${dy * .3}px)`;
+            el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
         });
         el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
 }
 
-// ── Navigation, menu, anchors ─────────────────────────────────
+// ── Navigation, menu, anchors, chapter tracking ───────────────
 
 function initNav() {
     const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
@@ -184,8 +216,7 @@ function initNav() {
     addEventListener('scroll', () => {
         const y = scrollY;
         nav.classList.toggle('is-solid', y > 40);
-        const menuOpen = menu?.classList.contains('is-open');
-        if (!menuOpen) nav.classList.toggle('is-hidden', y > last && y > 300);
+        if (!menu?.classList.contains('is-open')) nav.classList.toggle('is-hidden', y > last && y > 300);
         last = y;
     }, { passive: true });
 
@@ -194,24 +225,23 @@ function initNav() {
         menu.classList.toggle('is-open', open);
         menu.setAttribute('aria-hidden', String(!open));
         burger.setAttribute('aria-expanded', String(open));
-        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         document.body.classList.toggle('is-locked', open);
     };
     burger?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-    $$('a', menu || document.createElement('div')).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    if (menu) $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
     addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    // Smooth in-page anchors
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
         const id = a.getAttribute('href');
         const target = id.length > 1 ? $(id) : null;
         if (!target) return;
         e.preventDefault();
-        const top = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (nav.offsetHeight - 1);
-        scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+        // #top means the hero; land where the doors have fully opened
+        let top = target.getBoundingClientRect().top + scrollY - (nav.offsetHeight - 1);
+        if (id === '#top') top = document.documentElement.classList.contains('gate-open') ? 0 : (target.offsetHeight - innerHeight) * .82;
+        scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }));
 
-    // Active chapter → rail + nav links
     const rail = $('.rail');
     const sections = $$('main section[id]');
     if (!sections.length) return;
@@ -240,7 +270,7 @@ function initReveal() {
         const el = en.target, to = +el.dataset.to;
         cio.unobserve(el);
         if (reduced || !to) { el.textContent = to; return; }
-        const t0 = performance.now(), dur = 1800;
+        const t0 = performance.now(), dur = 1600;
         (function step(now) {
             const p = clamp((now - t0) / dur);
             el.textContent = Math.round((1 - Math.pow(1 - p, 4)) * to);
@@ -250,15 +280,27 @@ function initReveal() {
     $$('.count').forEach(el => cio.observe(el));
 }
 
-// ── Story: words light up as you read ─────────────────────────
+// ── Story: words light up as you read (<em> words in amber) ───
 
 function initStory() {
     const el = $('#storyText');
     if (!el) return null;
-    const accent = /^(three|nothing\.)$/;
-    el.innerHTML = el.textContent.trim().split(/\s+/)
-        .map(w => `<span class="w${accent.test(w) ? ' accent' : ''}">${w}</span>`).join(' ');
-    const words = $$('.w', el);
+    const words = [];
+    const frag = document.createDocumentFragment();
+    el.childNodes.forEach(node => {
+        const accent = node.nodeType === 1;
+        node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement('span');
+            s.className = accent ? 'w accent' : 'w';
+            s.textContent = part;
+            frag.appendChild(s);
+            words.push(s);
+        });
+    });
+    el.textContent = '';
+    el.appendChild(frag);
     if (reduced) { words.forEach(w => w.classList.add('lit')); return null; }
     return () => {
         const r = el.getBoundingClientRect();
@@ -274,21 +316,20 @@ function initCurrents() {
     const cv = $('#currents');
     if (!cv) return;
     const ctx = cv.getContext('2d');
-    let w, h, dpr, visible = true, mx = -9999, my = -9999, t = 0;
+    let w, h, visible = true, mx = -9999, my = -9999, t = 0;
 
     const size = () => {
-        dpr = Math.min(devicePixelRatio || 1, 2);
+        const dpr = Math.min(devicePixelRatio || 1, 2);
         w = cv.offsetWidth; h = cv.offsetHeight;
         cv.width = w * dpr; cv.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     size();
     addEventListener('resize', size);
-    cv.parentElement.addEventListener('pointermove', e => {
+    addEventListener('pointermove', e => {
         const r = cv.getBoundingClientRect();
         mx = e.clientX - r.left; my = e.clientY - r.top;
-    });
-    cv.parentElement.addEventListener('pointerleave', () => { mx = my = -9999; });
+    }, { passive: true });
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
 
     const LINES = 18;
@@ -302,10 +343,7 @@ function initCurrents() {
             for (let x = -20; x <= w + 20; x += 14) {
                 const dx = x - mx, dy = base - my;
                 const pull = Math.exp(-(dx * dx + dy * dy) / 26000) * 46;
-                const y = base
-                    + Math.sin(x * .0042 + t * (.6 + i * .03) + i) * amp
-                    + Math.sin(x * .0011 - t * .25 + i * .5) * amp * .9
-                    - pull;
+                const y = base + Math.sin(x * .0042 + t * (.6 + i * .03) + i) * amp + Math.sin(x * .0011 - t * .25 + i * .5) * amp * .9 - pull;
                 x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
             }
             ctx.strokeStyle = amber ? 'rgba(233,162,59,.28)' : `rgba(237,231,220,${.04 + (i / LINES) * .07})`;
@@ -338,118 +376,133 @@ function initMarquee() {
     })();
 }
 
-// ── Origin: conditions tabs ───────────────────────────────────
+// ── Pinned sequences (photo essay, cultivation stages) ────────
+// A tall track with a sticky stage; progress through the track picks
+// the active item. Below 960px both become plain stacked lists.
 
-function initTabs() {
-    const chart = $('#chart');
-    if (!chart) return;
-    const tabs = $$('[role="tab"]', chart), panels = $$('.chart-panels p', chart);
-    const select = i => {
-        chart.dataset.active = i;
-        tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-        panels.forEach((p, j) => p.classList.toggle('is-on', i === j));
+const pinned = () => innerWidth > 960;
+const trackProgress = track => {
+    const r = track.getBoundingClientRect();
+    return clamp(-r.top / (r.height - innerHeight));
+};
+
+function initEssay() {
+    const track = $('#essayTrack');
+    if (!track) return null;
+    const stage = $('#essayStage'), cells = $$('.g-cell', track), marks = $$('.essay-index li', track);
+    let cur = -1;
+    return () => {
+        if (!pinned()) { if (cur !== -2) { cur = -2; cells.forEach(c => c.classList.remove('is-on', 'is-past')); } return; }
+        const p = trackProgress(track);
+        stage.style.setProperty('--p', p.toFixed(4));
+        const idx = Math.min(cells.length - 1, Math.floor(p * cells.length));
+        if (idx === cur) return;
+        cur = idx;
+        cells.forEach((c, i) => { c.classList.toggle('is-on', i === idx); c.classList.toggle('is-past', i < idx); });
+        marks.forEach((m, i) => m.classList.toggle('is-on', i === idx));
+        stage.style.setProperty('--glow', cells[idx].dataset.glow || '#8FD3DE');
     };
-    tabs.forEach((t, i) => {
-        t.addEventListener('click', () => select(i));
-        t.addEventListener('keydown', e => {
-            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-            const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-            select(n); tabs[n].focus();
-        });
-    });
 }
-
-// ── Descent: pinned journey through the four stages ───────────
 
 function initDescent() {
     const track = $('#descentTrack');
     if (!track) return null;
-    const section = $('#descent');
-    const steps = $$('.dstep', section), num = $('#stageNum'), g = $('#clusters');
-
-    // Build mussel clusters along the line
-    const COUNT = 9;
+    const host = track.closest('section');
+    const steps = $$('.dstep', track), num = $('#stageNum'), g = $('#clusters');
+    const COUNT = 12;
     for (let i = 0; i < COUNT; i++) {
-        const y = 60 + i * 50, side = i % 2 ? 1 : -1;
+        const y = 40 + i * 38, side = i % 2 ? 1 : -1;
         g.insertAdjacentHTML('beforeend',
             `<g style="transform:scale(0)"><ellipse cx="${60 + side * 12}" cy="${y}" rx="7" ry="13" transform="rotate(${side * 24} ${60 + side * 12} ${y})"/>` +
             `<ellipse cx="${60 + side * 22}" cy="${y + 8}" rx="6" ry="11" transform="rotate(${side * 40} ${60 + side * 22} ${y + 8})"/>` +
             `<ellipse cx="${60 + side * 4}" cy="${y + 14}" rx="5" ry="10" transform="rotate(${side * 10} ${60 + side * 4} ${y + 14})"/></g>`);
     }
     const clusters = $$('g', g);
-    let current = -1;
-
+    let cur = -1;
     return () => {
-        const pinned = innerWidth > 960;
-        let p = 1;
-        if (pinned) {
-            const r = track.getBoundingClientRect();
-            p = clamp(-r.top / (r.height - innerHeight));
-        }
-        section.style.setProperty('--p', p.toFixed(4));
-        clusters.forEach((c, i) => {
-            const s = clamp((p * 1.12 - i / COUNT) * 5);
-            c.style.transform = `scale(${s})`;
-        });
+        const p = pinned() ? trackProgress(track) : 1;
+        host.style.setProperty('--p', p.toFixed(4));
+        clusters.forEach((c, i) => { c.style.transform = `scale(${clamp((p * 1.12 - i / COUNT) * 5)})`; });
         const idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
-        if (idx !== current) {
-            current = idx;
-            steps.forEach((s, i) => { s.classList.toggle('is-on', i === idx); s.classList.toggle('is-past', i < idx); });
-            num.textContent = String(idx + 1).padStart(2, '0');
-        }
+        if (idx === cur) return;
+        cur = idx;
+        steps.forEach((s, i) => { s.classList.toggle('is-on', i === idx); s.classList.toggle('is-past', i < idx); });
+        num.textContent = String(idx + 1).padStart(2, '0');
     };
 }
 
-// ── Harvest reel: drag, buttons, progress ─────────────────────
+// ── Origin: history timeline ──────────────────────────────────
 
-function initReel() {
-    const reel = $('#reel');
-    if (!reel) return;
-    const cells = $$('.g-cell', reel), bar = $('#reelBar'), count = $('#reelCount');
-
-    let down = false, moved = false, sx = 0, sl = 0;
-    reel.addEventListener('pointerdown', e => {
-        if (e.pointerType !== 'mouse') return;
-        down = true; moved = false; sx = e.clientX; sl = reel.scrollLeft;
-    });
-    addEventListener('pointermove', e => {
-        if (!down) return;
-        const dx = e.clientX - sx;
-        if (Math.abs(dx) > 4 && !moved) { moved = true; reel.classList.add('is-dragging'); }
-        if (moved) reel.scrollLeft = sl - dx;
-    });
-    addEventListener('pointerup', () => {
-        if (!down) return;
-        down = false;
-        reel.classList.remove('is-dragging');
-    });
-    reel.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
-
-    const step = dir => {
-        const w = cells[0].getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap || 24);
-        reel.scrollBy({ left: dir * w, behavior: reduced ? 'auto' : 'smooth' });
+function initEras() {
+    const box = $('#eras');
+    if (!box) return;
+    const tabs = $$('.era', box), figs = $$('.era-fig', box);
+    const select = i => {
+        tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+        figs.forEach((f, j) => f.classList.toggle('is-on', i === j));
     };
-    $('#reelPrev')?.addEventListener('click', () => step(-1));
-    $('#reelNext')?.addEventListener('click', () => step(1));
-    reel.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', e => {
+            const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+            if (!k) return;
+            e.preventDefault();
+            const n = (i + k + tabs.length) % tabs.length;
+            select(n); tabs[n].focus();
+        });
     });
-
-    const update = () => {
-        const max = reel.scrollWidth - reel.clientWidth;
-        bar.style.transform = `scaleX(${max > 0 ? reel.scrollLeft / max : 0})`;
-        const mid = reel.scrollLeft + 40;
-        let idx = 0;
-        cells.forEach((c, i) => { if (c.offsetLeft - reel.offsetLeft <= mid) idx = i; });
-        if (reel.scrollLeft >= max - 4) idx = cells.length - 1;
-        count.textContent = String(idx + 1).padStart(2, '0');
-    };
-    reel.addEventListener('scroll', update, { passive: true });
-    update();
 }
 
-// ── Partnership pillars ───────────────────────────────────────
+// ── Cultivation diagram hotspots ──────────────────────────────
+
+function initHotspots() {
+    const d = $('#diagram');
+    if (!d) return;
+    const spots = $$('.hs', d), notes = $$('.hs-panel p', d);
+    const show = i => {
+        spots.forEach((s, j) => { s.classList.toggle('is-on', i === j); s.setAttribute('aria-pressed', String(i === j)); });
+        notes.forEach((n, j) => n.classList.toggle('is-on', i === j));
+    };
+    spots.forEach((s, i) => {
+        s.addEventListener('click', () => show(i));
+        if (finePtr) s.addEventListener('mouseenter', () => show(i));
+    });
+}
+
+// ── Harvest calendar (knows today's month in Greece) ──────────
+
+function initCalendar() {
+    const cal = $('#cal');
+    if (!cal) return;
+    const months = $$('.cal-m', cal), info = $('#calInfo');
+    const status = s => ({ in: T.calIn, maybe: T.calMaybe, out: T.calOut }[s]);
+    const now = parseInt(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Athens', month: 'numeric' }).format(new Date()), 10) - 1;
+    const nowBtn = months[now];
+    nowBtn?.classList.add('is-now');
+
+    const showNow = () => {
+        months.forEach(m => m.classList.remove('is-sel'));
+        if (!nowBtn) return;
+        const s = nowBtn.dataset.s;
+        info.textContent = T.calNow(nowBtn.getAttribute('aria-label'), status(s)) + (s === 'out' ? T.calNext : '');
+    };
+    const show = m => {
+        months.forEach(x => x.classList.toggle('is-sel', x === m));
+        info.innerHTML = '';
+        const b = document.createElement('b');
+        b.textContent = `${m.getAttribute('aria-label')}: `;
+        info.append(b, status(m.dataset.s));
+    };
+    months.forEach(m => {
+        m.addEventListener('mouseenter', () => show(m));
+        m.addEventListener('focus', () => show(m));
+        m.addEventListener('click', () => show(m));
+    });
+    $('.cal-months', cal).addEventListener('mouseleave', showNow);
+    showNow();
+}
+
+// ── Responsibility pillars ────────────────────────────────────
 
 function initPillars() {
     const pillars = $$('.pillar');
@@ -461,63 +514,124 @@ function initPillars() {
     });
 }
 
-// ── Enquiry composer ──────────────────────────────────────────
+// ── Forms: validate, then open a pre-filled email ─────────────
+// Nothing is sent from the page. When Supabase tables exist (see the
+// README in the design hand-off), swap openMail() for an insert.
 
-function initComposer() {
-    const form = $('#composerForm');
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+function setError(form, name, msg) {
+    const input = form.elements[name];
+    // Radio groups come back as a RadioNodeList; they never carry errors
+    if (!input || typeof input.closest !== 'function') return;
+    const wrap = input.closest('.field, .check');
+    if (!wrap) return;
+    wrap.classList.toggle('is-err', !!msg);
+    const err = $('.err', wrap);
+    if (err) err.textContent = msg || '';
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+function checkForm(form, rules) {
+    let first = null;
+    rules.forEach(([name, ok, msg]) => {
+        const bad = !ok();
+        setError(form, name, bad ? msg : '');
+        if (bad && !first) first = form.elements[name];
+    });
+    if (first) first.focus();
+    return !first;
+}
+
+function openMail(subject, body) {
+    toast(T.opening);
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function initPartnerForm() {
+    const form = $('#partnerForm');
     if (!form) return;
-    const vol = $('#vol'), out = $('#volOut'), list = $('#briefList'), mail = $('#briefMail');
-    const EMAIL = 'mediterramf@gmail.com';
-    $('#briefDate').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-
-    const fmtVol = v => v >= 1000 ? `${(v / 1000).toFixed(v % 1000 ? 1 : 0)} t` : `${v} kg`;
-    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const vol = $('#vol'), out = $('#volOut'), list = $('#briefList');
+    const date = $('#briefDate');
+    if (date) date.textContent = new Date().toLocaleDateString(LANG === 'el' ? 'el-GR' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const fmt = v => `${Number(v).toLocaleString(LANG === 'el' ? 'el-GR' : 'en-GB')} kg`;
     let prev = {};
 
-    const build = () => {
-        const fd = new FormData(form);
-        const v = +vol.value;
-        out.textContent = fmtVol(v);
-        vol.style.setProperty('--fill', `${((v - vol.min) / (vol.max - vol.min)) * 100}%`);
-
-        const rows = [
-            ['Partner', fd.get('type')],
-            ['Volume', `${fmtVol(v)} / week`],
-            ['Delivery', fd.get('region')],
-            ['Starting', fd.get('start')],
-            ['Name', fd.get('name').trim()],
-            ['Company', fd.get('company').trim()],
-            ['Notes', fd.get('notes').trim()],
-        ].filter(([, val]) => val);
-
-        list.innerHTML = rows.map(([k, val]) =>
-            `<div><dt>${k}</dt><dd class="${prev[k] !== undefined && prev[k] !== val ? 'flash' : ''}">${esc(val)}</dd></div>`).join('');
-        prev = Object.fromEntries(rows);
-
-        const text = rows.map(([k, val]) => `${k}: ${val}`).join('\n');
-        const subject = `Wholesale enquiry: ${fd.get('type')}, ${fmtVol(v)}/week`;
-        const body = `Hello Mediterra,\n\nI'd like to discuss a wholesale supply of mussels.\n\n${text}\n\nKind regards,\n${fd.get('name').trim() || ''}`;
-        mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        return `${subject}\n\n${text}`;
+    const read = () => {
+        const f = form.elements;
+        return {
+            company: f.company.value.trim(), country: f.country.value.trim(), email: f.email.value.trim(),
+            type: form.querySelector('input[name="business_type"]:checked')?.value || '',
+            volume: `${fmt(vol.value)} ${T.perWeek}`, notes: f.requirements.value.trim(),
+        };
     };
 
-    form.addEventListener('input', build);
-    form.addEventListener('change', build);
-    form.addEventListener('submit', e => e.preventDefault());
-    $('#briefCopy')?.addEventListener('click', async () => {
-        toast(await copyText(build()) ? 'Brief copied' : 'Copy failed. Select the text and copy it manually.');
+    const render = () => {
+        out.textContent = fmt(vol.value);
+        vol.style.setProperty('--fill', `${((vol.value - vol.min) / (vol.max - vol.min)) * 100}%`);
+        const r = read();
+        const rows = [[T.bCompany, r.company], [T.bCountry, r.country], [T.bType, r.type], [T.bVolume, r.volume], [T.bEmail, r.email], [T.bNotes, r.notes]];
+        list.textContent = '';
+        rows.forEach(([k, v]) => {
+            const row = document.createElement('div');
+            const dt = document.createElement('dt'); dt.textContent = k;
+            const dd = document.createElement('dd');
+            dd.textContent = v || T.notGiven;
+            if (!v) dd.classList.add('empty');
+            else if (prev[k] !== undefined && prev[k] !== v) dd.classList.add('flash');
+            row.append(dt, dd);
+            list.appendChild(row);
+        });
+        prev = Object.fromEntries(rows);
+    };
+
+    form.addEventListener('input', e => { if (e.target.name) setError(form, e.target.name, ''); render(); });
+    form.addEventListener('change', e => { if (e.target.name) setError(form, e.target.name, ''); render(); });
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const r = read();
+        const ok = checkForm(form, [
+            ['company', () => r.company, T.errCompany],
+            ['email', () => validEmail(r.email), T.errEmail],
+            ['consent', () => form.elements.consent.checked, T.errConsent],
+        ]);
+        if (!ok) return;
+        const blank = v => v || T.notGiven;
+        openMail(T.pSubject(r.company, r.type), T.pBody({ ...r, country: blank(r.country), notes: blank(r.notes) }));
     });
-    build();
+    render();
+}
+
+function initCareersForm() {
+    const form = $('#careersForm');
+    if (!form) return;
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const f = form.elements;
+        const r = {
+            name: f.full_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() || T.notGiven,
+            interest: form.querySelector('input[name="interest"]:checked')?.value || '', about: f.about.value.trim() || T.notGiven,
+        };
+        const ok = checkForm(form, [
+            ['full_name', () => r.name, T.errName],
+            ['email', () => validEmail(r.email), T.errEmail],
+            ['consent', () => f.consent.checked, T.errConsent],
+        ]);
+        if (ok) openMail(T.cSubject(r.name, r.interest), T.cBody(r));
+    });
+    // Clear an error as soon as it is fixed
+    form.addEventListener('input', e => { if (e.target.name) setError(form, e.target.name, ''); });
+    form.addEventListener('change', e => { if (e.target.name) setError(form, e.target.name, ''); });
 }
 
 // ── Copy buttons + Athens clock ───────────────────────────────
 
 function initContact() {
     $$('.copy[data-copy]').forEach(b => b.addEventListener('click', async () => {
-        if (!(await copyText(b.dataset.copy))) return toast('Copy failed');
-        b.classList.add('done'); b.textContent = 'Copied';
-        toast('Copied to clipboard');
-        setTimeout(() => { b.classList.remove('done'); b.textContent = 'Copy'; }, 1800);
+        if (!(await copyText(b.dataset.copy))) return toast(T.copyFail);
+        b.classList.add('done'); b.textContent = T.copiedBtn;
+        toast(T.copied);
+        setTimeout(() => { b.classList.remove('done'); b.textContent = T.copy; }, 1800);
     }));
 
     const clocks = $$('.athens-time');
@@ -541,17 +655,17 @@ function initFilters() {
     }));
 }
 
-// ── Scroll-linked frame (progress bar, parallax, scrubs) ──────
+// ── One scroll-linked frame for everything that tracks scroll ─
 
 function initScrollFrame(fns) {
-    const bar = $('#progressBar'), heroImg = $('.hero .hero-img');
+    const bar = $('#progressBar');
+    const run = fns.filter(Boolean);
     let ticking = false;
     const frame = () => {
         ticking = false;
         const max = document.documentElement.scrollHeight - innerHeight;
         if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-        if (heroImg && !reduced && scrollY < innerHeight * 1.2) heroImg.parentElement.style.transform = `translate3d(0,${scrollY * .25}px,0)`;
-        fns.forEach(fn => fn && fn());
+        run.forEach(fn => fn());
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', req, { passive: true });
@@ -563,17 +677,19 @@ function initScrollFrame(fns) {
 
 document.addEventListener('DOMContentLoaded', () => {
     loadAdminData().catch(e => console.warn('Admin images:', e));
-    initLoader();
+    const gate = initGate();
     initCursor();
     initNav();
     initReveal();
     initCurrents();
     initMarquee();
-    initTabs();
-    initReel();
+    initEras();
+    initHotspots();
+    initCalendar();
     initPillars();
-    initComposer();
+    initPartnerForm();
+    initCareersForm();
     initContact();
     initFilters();
-    initScrollFrame([initStory(), initDescent()]);
+    initScrollFrame([gate, initStory(), initEssay(), initDescent()]);
 });

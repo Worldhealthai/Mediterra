@@ -137,8 +137,7 @@ async function copyText(text) {
 }
 
 // ── Gate: the logo opens like a shell door ────────────────────
-// First visit per session: scroll parts the doors. Repeat visits and
-// reduced motion skip straight to the hero.
+// Scrolling parts the doors on every page load.
 
 function initGate() {
     const gate = $('.gate');
@@ -147,9 +146,8 @@ function initGate() {
     const stage = $('.gate-stage', gate);
     const html = document.documentElement;
 
-    let seen = false;
-    try { seen = sessionStorage.getItem('mf_gate') === '1'; } catch (_) {}
-    if (seen || reduced) {
+    // Plays on every page load; only reduced-motion users skip straight to the hero
+    if (reduced) {
         html.classList.add('gate-open');
         stage.style.setProperty('--g', 1);
         ready();
@@ -157,7 +155,6 @@ function initGate() {
     }
 
     html.classList.add('at-gate');
-    let done = false;
     return () => {
         const dist = (gate.offsetHeight - innerHeight) * .8;
         const g = clamp(dist > 0 ? scrollY / dist : 1);
@@ -165,7 +162,6 @@ function initGate() {
         stage.style.setProperty('--pearl', Math.sin(Math.PI * clamp(g * 1.15)).toFixed(3));
         if (g > .7) ready();
         html.classList.toggle('at-gate', g < .85);
-        if (g >= 1 && !done) { done = true; try { sessionStorage.setItem('mf_gate', '1'); } catch (_) {} }
     };
 }
 

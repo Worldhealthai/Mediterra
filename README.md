@@ -38,25 +38,26 @@ House style: no em dashes in visible text.
 
 ## Images and the admin panel
 
-`/admin` changes images without editing code. Slots and where they appear:
+The admin panel's Images tab changes pictures without editing code. Slots and where they appear:
 
 | Admin slot | Where on the page |
 |---|---|
 | Hero | Background behind the hero headline |
-| Location | Not shown on the new design (the history pictures are fixed) |
 | Method | The photo beside the careers form |
 | Gallery 1 to 6 | The first six photos of "A day on the water". The caption typed in the admin replaces the photo's title. Photos 7 and 8 come from `images/`. |
 | Logo | Navigation logo |
 
-## Forms
+## Forms, submissions and the admin panel
 
-Both forms validate (required fields, email format, consent) and then open the visitor's email app with everything filled in, addressed to `mediterramf@gmail.com`. Nothing is sent from the page itself. To change the address, edit `EMAIL` at the top of `script.js`.
+The partnership and careers forms send to a Supabase Edge Function (`supabase/functions/submit`). It saves each submission, stores CVs in a private bucket, and emails a branded notification to mediterramf@gmail.com through Resend. Visitors see a thank-you message on the page. If the function can't be reached, the forms fall back to opening the visitor's email app.
 
-The field names (`data-form="partnership"`: company, country, business_type, email, weekly_volume_kg, requirements, consent; `data-form="careers"`: full_name, email, phone, interest, about, consent) are ready to wire to Supabase later:
-- Tables `partnership_enquiries` and `job_applications`, insert-only for the anon role (RLS).
-- A private Storage bucket `cvs` (5 MB, PDF/DOC/DOCX) for CV uploads. The careers form has a comment where the file input goes. Until then, applicants attach their CV to the email.
-- Email notification on new rows, spam protection (Turnstile or hCaptcha), and a success message.
-- Then replace `openMail()` in `script.js` with the insert.
+`/admin` (`admin.html`, `admin.js`) uses a real Supabase login. Only emails listed in the `admins` table can see or change anything; the database enforces it. Tabs: Enquiries, Applications (with CV downloads), Images.
+
+**Setup steps are in `supabase/SETUP.md`.**
+
+## SEO
+
+Each page has a title, description, canonical URL, English/Greek `hreflang` links, Open Graph and Twitter preview tags, and Organization structured data (JSON-LD). `robots.txt` and `sitemap.xml` are in the root; `/admin` is excluded from search. After launch, add the site in Google Search Console and submit `https://mediterramf.com/sitemap.xml`.
 
 ## Still to confirm before launch
 

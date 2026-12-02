@@ -25,6 +25,8 @@ const T = {
         cBody: r => `Hello Mediterra,\n\nI would like to apply to work with you.\n\nName: ${r.name}\nEmail: ${r.email}\nPhone: ${r.phone}\nInterested in: ${r.interest}\n\nAbout me:\n${r.about}\n\nMy CV is attached.\n\nKind regards,\n${r.name}`,
         calIn: 'In season', calMaybe: 'Possible, depending on conditions', calOut: 'Out of season',
         calNow: (m, s) => `It's ${m} now: ${s.toLowerCase()}.`, calNext: ' The next harvest starts in May.',
+        sending: 'Sending…', sentT: 'Thank you.', sentP: 'Your enquiry has reached us. We will reply within one working day.', sentC: 'Your application has reached us. We will be in touch when a suitable position opens.',
+        errCv: 'Please choose a PDF or Word file under 5 MB.',
     },
     el: {
         copied: 'Αντιγράφηκε', copyFail: 'Η αντιγραφή απέτυχε', copy: 'Αντιγραφή', copiedBtn: 'Αντιγράφηκε',
@@ -38,6 +40,8 @@ const T = {
         cBody: r => `Καλησπέρα σας,\n\nΘα ήθελα να κάνω αίτηση για εργασία.\n\nΟνοματεπώνυμο: ${r.name}\nEmail: ${r.email}\nΤηλέφωνο: ${r.phone}\nΜε ενδιαφέρει: ${r.interest}\n\nΛίγα λόγια για εμένα:\n${r.about}\n\nΕπισυνάπτω το βιογραφικό μου.\n\nΜε εκτίμηση,\n${r.name}`,
         calIn: 'Εντός περιόδου', calMaybe: 'Πιθανό, ανάλογα με τις συνθήκες', calOut: 'Εκτός περιόδου',
         calNow: (m, s) => `Τώρα είναι ${m}: ${s.toLowerCase()}.`, calNext: ' Η επόμενη συγκομιδή ξεκινά τον Μάιο.',
+        sending: 'Αποστολή…', sentT: 'Σας ευχαριστούμε.', sentP: 'Το αίτημά σας ελήφθη. Θα απαντήσουμε μέσα σε μία εργάσιμη ημέρα.', sentC: 'Η αίτησή σας ελήφθη. Θα επικοινωνήσουμε μαζί σας όταν ανοίξει κατάλληλη θέση.',
+        errCv: 'Επιλέξτε αρχείο PDF ή Word έως 5 MB.',
     },
 }[LANG];
 
@@ -391,9 +395,10 @@ function initPillars() {
     });
 }
 
-// ── Forms: validate, then open a pre-filled email ─────────────
-// Nothing is sent from the page. When Supabase tables exist (see the
-// README in the design hand-off), swap openMail() for an insert.
+// ── Forms: validate, then send to the Supabase "submit" function ─
+// The function saves the submission and emails it to the farm (see
+// supabase/SETUP.md). If it isn't reachable yet, fall back to opening
+// the visitor's email app so no enquiry is lost.
 
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -423,6 +428,44 @@ function checkForm(form, rules) {
 function openMail(subject, body) {
     toast(T.opening);
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// Mark when each form was first touched (the function ignores instant bot posts)
+function stampForm(form) {
+    const mark = () => { if (!form.dataset.started) form.dataset.started = String(Date.now()); };
+    form.addEventListener('focusin', mark);
+    form.addEventListener('input', mark);
+}
+
+async function sendForm(form, kind, fallback, thanks) {
+    const btn = $('button[type="submit"]', form);
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    const fd = new FormData(form);
+    fd.set('form', kind);
+    fd.set('language', LANG);
+    fd.set('started', form.dataset.started || '');
+    try {
+        if (typeof SUPABASE_CONFIG === 'undefined') throw new Error('no config');
+        const res = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/submit`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`, apikey: SUPABASE_CONFIG.anonKey },
+            body: fd,
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        const done = document.createElement('div');
+        done.className = 'form-done';
+        done.setAttribute('role', 'status');
+        done.innerHTML = '<span class="form-done-mark" aria-hidden="true">&check;</span><h3></h3><p></p>';
+        $('h3', done).textContent = T.sentT;
+        $('p', done).textContent = thanks;
+        form.replaceWith(done);
+        done.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    } catch (err) {
+        console.warn('Form function unavailable, falling back to email:', err);
+        btn.disabled = false; btn.textContent = label;
+        fallback();
+    }
 }
 
 function initPartnerForm() {
@@ -473,8 +516,11 @@ function initPartnerForm() {
         ]);
         if (!ok) return;
         const blank = v => v || T.notGiven;
-        openMail(T.pSubject(r.company, r.type), T.pBody({ ...r, country: blank(r.country), notes: blank(r.notes) }));
+        sendForm(form, 'partnership',
+            () => openMail(T.pSubject(r.company, r.type), T.pBody({ ...r, country: blank(r.country), notes: blank(r.notes) })),
+            T.sentP);
     });
+    stampForm(form);
     render();
 }
 
@@ -488,13 +534,17 @@ function initCareersForm() {
             name: f.full_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() || T.notGiven,
             interest: form.querySelector('input[name="interest"]:checked')?.value || '', about: f.about.value.trim() || T.notGiven,
         };
+        const cv = f.cv?.files?.[0];
+        const cvOk = !cv || (cv.size <= 5 * 1024 * 1024 && /\.(pdf|docx?)$/i.test(cv.name));
         const ok = checkForm(form, [
             ['full_name', () => r.name, T.errName],
             ['email', () => validEmail(r.email), T.errEmail],
+            ['cv', () => cvOk, T.errCv],
             ['consent', () => f.consent.checked, T.errConsent],
         ]);
-        if (ok) openMail(T.cSubject(r.name, r.interest), T.cBody(r));
+        if (ok) sendForm(form, 'careers', () => openMail(T.cSubject(r.name, r.interest), T.cBody(r)), T.sentC);
     });
+    stampForm(form);
     // Clear an error as soon as it is fixed
     form.addEventListener('input', e => { if (e.target.name) setError(form, e.target.name, ''); });
     form.addEventListener('change', e => { if (e.target.name) setError(form, e.target.name, ''); });

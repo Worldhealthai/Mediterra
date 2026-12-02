@@ -45,7 +45,7 @@ House style: no em dashes in visible text.
 | Hero | Background behind the hero headline |
 | Location | Not shown on the new design (the history pictures are fixed) |
 | Method | The photo beside the careers form |
-| Gallery 1 to 6 | The first six photos of "A day on the water" and their preview thumbnails. The caption typed in the admin replaces the photo's title. Photos 7 and 8 come from `images/`. |
+| Gallery 1 to 6 | The first six photos of "A day on the water". The caption typed in the admin replaces the photo's title. Photos 7 and 8 come from `images/`. |
 | Logo | Navigation logo |
 
 ## Forms

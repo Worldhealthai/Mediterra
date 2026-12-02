@@ -228,23 +228,33 @@ const applications = Inbox({
 
 // ── Images ────────────────────────────────────────────────────
 
+// [slot, label, photo the site shows when nothing is uploaded, its default title]
 const SLOTS = [
-    ['hero', 'Hero background'], ['logo', 'Logo'], ['method', 'Careers photo'],
-    ...[1, 2, 3, 4, 5, 6].map(i => [`gallery-${i}`, `Photo essay ${i}`]),
+    ['hero', 'Hero background', 'images/farm-across-the-bay.jpg'],
+    ['logo', 'Logo', 'logo-transparent.png'],
+    ['method', 'Careers photo', 'images/coast.jpg'],
+    ['gallery-1', 'Photo essay 1', 'images/shore.jpg', 'The shore'],
+    ['gallery-2', 'Photo essay 2', 'images/bay-through-trees.jpg', 'The bay'],
+    ['gallery-3', 'Photo essay 3', 'images/long-lines.jpg', 'The long-lines'],
+    ['gallery-4', 'Photo essay 4', 'images/spat.jpg', 'The spat'],
+    ['gallery-5', 'Photo essay 5', 'images/mussel-socks.jpg', 'The ropes'],
+    ['gallery-6', 'Photo essay 6', 'images/mussels.jpg', 'The mussel'],
 ];
 
 async function loadImages() {
     const { data } = await sb.from('site_images').select('*');
     const byType = Object.fromEntries((data || []).map(r => [r.image_type, r]));
-    $('#slots').innerHTML = SLOTS.map(([type, label]) => {
+    $('#slots').innerHTML = SLOTS.map(([type, label, def, defTitle]) => {
         const r = byType[type];
         const gallery = type.startsWith('gallery-');
         return `
         <div class="slot" data-type="${type}">
-            <div class="slot-img" style="${r ? `background-image:url('${esc(r.image_url)}')` : ''}">${r ? '' : 'Using the default photo'}</div>
+            <div class="slot-img ${type === 'logo' ? 'is-logo' : ''}" style="background-image:url('${esc(r ? r.image_url : def)}')">
+                <span class="slot-tag">${r ? 'Uploaded' : 'Default'}</span>
+            </div>
             <div class="slot-body">
                 <h3>${label}</h3>
-                ${gallery ? `<input class="input" data-caption placeholder="Caption (photo title)" value="${esc(r?.alt_text && !/^Gallery image|image$/.test(r.alt_text) ? r.alt_text : '')}">` : ''}
+                ${gallery ? `<input class="input" data-caption placeholder="${esc(defTitle)}" value="${esc(r?.alt_text && !/^Gallery image|image$/.test(r.alt_text) ? r.alt_text : '')}">` : ''}
                 <div class="actions">
                     <span class="btn btn-line file">Upload<input type="file" accept="image/jpeg,image/png,image/webp"></span>
                     ${gallery && r ? '<button class="btn btn-line" data-savecap>Save caption</button>' : ''}

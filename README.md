@@ -1,169 +1,70 @@
-# Mediterra Mussel Farm Website
+# Mediterra Mussel Farm website
 
-A luxurious, responsive website for Mediterra Mussel Farm - Premium Mediterranean Mussels from the Artemisium Strait, North Evia, Greece.
-
-## Features
-
-- **Elegant Design**: Sophisticated color palette with deep navy blues, gold accents, and cream/white tones
-- **Responsive Layout**: Fully responsive design that works beautifully on all devices
-- **Smooth Animations**: Fade-in animations, parallax effects, and smooth scrolling
-- **Modern Typography**: Premium fonts (Cormorant Garamond & Montserrat)
-- **Interactive Navigation**: Sticky navbar with smooth scroll to sections
-- **Mobile-Friendly**: Hamburger menu for mobile devices
-- **Admin Panel**: Easy-to-use admin interface for managing images and content
-
-## Structure
+Static site: plain HTML, CSS and JavaScript. No build step, no framework. Hosted on Vercel.
 
 ```
-Mediterra/
-├── index.html          # Main website
-├── styles.css          # Website styling
-├── script.js           # Website functionality
-├── admin.html          # Admin panel
-├── admin-styles.css    # Admin panel styling
-├── admin-script.js     # Admin panel functionality
-└── README.md           # This file
+index.html        English homepage   → https://mediterramf.com/
+el/index.html     Greek homepage     → https://mediterramf.com/el
+insights.html     Market notes (English only)
+styles.css        All styling, shared by every page
+script.js         All interactions, shared by every page (English and Greek strings at the top)
+images/           Farm photos, the long-line diagram, and the Wikimedia photos
+admin.html        Image manager (not linked from the site)
 ```
 
-## Admin Panel
+To look at it locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-The website includes a powerful admin panel that allows you to manage all images and content without editing code.
+## The page, top to bottom
 
-### How to Access
+| Section (id) | What it does |
+|---|---|
+| `#top` | The logo opens like a shell as you scroll, revealing the hero. Only on the first visit per browser session; skipped with reduced motion. |
+| `#story` | Paragraph lights up word by word; facts with count-up numbers. |
+| `#essay` | "A day on the water": eight photos, pinned while you scroll. Plain photo list on phones. |
+| `#origin` | History of the strait. Click a year to see the bronzes and the springs. |
+| `#cultivation` | Long-line diagram with clickable points, then the eight stages with a mussel rope that grows as you scroll. |
+| `#mussels` | Species and harvest calendar. The calendar marks the current month in Greece. |
+| `#responsibility` | Respect, Care, Family. |
+| `#contact` | Partnership form with a live summary, plus email and phone. |
+| `#careers` | Job application form. |
 
-Open `admin.html` in your browser to access the admin panel.
+## Editing text
 
-### Features
+English and Greek are two separate files with the same structure. When you change a section in `index.html`, make the same change in `el/index.html`. Text the scripts write (form errors, the email that opens, calendar messages) is in the `T` object near the top of `script.js`, in both languages.
 
-**Image Management:**
-- Change hero background image
-- Update location section image
-- Update method section image
-- Manage all 6 gallery images with custom alt text
+House style: no em dashes in visible text.
 
-**Content Management:**
-- Edit news banner text
-- Update hero section title and subtitle
-- Change contact information (phone & email)
+## Images and the admin panel
 
-**Data Management:**
-- Export all settings as JSON backup
-- Reset to default settings
-- All changes saved to browser localStorage
+`/admin` changes images without editing code. Slots and where they appear:
 
-### How to Use the Admin Panel
+| Admin slot | Where on the page |
+|---|---|
+| Hero | Background behind the hero headline |
+| Location | The first picture in the history timeline (480 BC) |
+| Method | Behind the growing mussel rope in the eight stages |
+| Gallery 1 to 6 | The first six photos of "A day on the water". The caption typed in the admin replaces the photo's title. Photos 7 and 8 come from `images/`. |
+| Logo | Navigation logo |
 
-1. Open `admin.html` in your web browser
-2. Navigate to the "Images" tab
-3. Paste image URLs into the input fields
-   - Use Unsplash.com for free high-quality images
-   - Search for: "greek sea", "mediterranean", "mussels", "aquaculture"
-4. Click "Update Preview" to see changes
-5. Click "Save Changes" at the top to apply to your website
-6. Open `index.html` to see your changes live
+## Forms
 
-### Finding Images
+Both forms validate (required fields, email format, consent) and then open the visitor's email app with everything filled in, addressed to `mediterramf@gmail.com`. Nothing is sent from the page itself. To change the address, edit `EMAIL` at the top of `script.js`.
 
-**Recommended Sources:**
-- [Unsplash](https://unsplash.com) - Free high-quality images
-- [Pexels](https://pexels.com) - Free stock photos
-- [Pixabay](https://pixabay.com) - Free images and videos
+The field names (`data-form="partnership"`: company, country, business_type, email, weekly_volume_kg, requirements, consent; `data-form="careers"`: full_name, email, phone, interest, about, consent) are ready to wire to Supabase later:
+- Tables `partnership_enquiries` and `job_applications`, insert-only for the anon role (RLS).
+- A private Storage bucket `cvs` (5 MB, PDF/DOC/DOCX) for CV uploads. The careers form has a comment where the file input goes. Until then, applicants attach their CV to the email.
+- Email notification on new rows, spam protection (Turnstile or hCaptcha), and a success message.
+- Then replace `openMail()` in `script.js` with the insert.
 
-**Search Terms:**
-- "greek sea" / "greece coastline"
-- "mediterranean water" / "aegean sea"
-- "mussels" / "shellfish"
-- "aquaculture" / "ocean farming"
-- "blue water" / "sea sunset"
+## Still to confirm before launch
 
-**Getting Image URLs:**
-1. Right-click on any image
-2. Select "Copy image address"
-3. Paste into admin panel
-4. For Unsplash, add `?w=800&q=80` to optimize loading
+- Contact email and phone (currently mediterramf@gmail.com and +30 698 409 2007).
+- VAT and GEMI registry numbers for the footer (left out until confirmed).
+- Dates for the Artemision bronzes, with the National Archaeological Museum.
+- The eight cultivation stages: timing, seed handling and stocking against Mediterra's own workflow.
+- Traceability and food-safety wording before making specific claims.
+- A privacy policy page (it must cover CV storage and how long CVs are kept), and a cookie notice if analytics are added. Then link both from the footer and from the consent boxes.
 
-## Sections
+## Credits
 
-1. **News Banner** - Subtle announcement banner
-2. **Hero Section** - Dramatic full-screen introduction
-3. **About** - Company overview and philosophy
-4. **Location** - Information about the Artemisium Strait
-5. **Method** - Cultivation techniques
-6. **Wholesale** - B2B partnership information
-7. **Story** - Company heritage and values
-8. **Eco Hub** - Future vision and development
-9. **Gallery** - Visual showcase (placeholder for images)
-10. **Contact** - Contact information and CTAs
-11. **Footer** - Branding and copyright
-
-## How to Use
-
-1. **Local Development**:
-   - Simply open `index.html` in a web browser
-   - No build process or dependencies required
-
-2. **Adding Real Images**:
-   - Replace the `.visual-placeholder` elements in HTML with actual `<img>` tags
-   - Update the corresponding CSS to style the images
-
-3. **Customization**:
-   - Colors: Edit CSS variables in `:root` section of `styles.css`
-   - Content: Update text directly in `index.html`
-   - Fonts: Change font imports in `<head>` and CSS variables
-
-## Color Palette
-
-- **Navy Dark**: #0a1128
-- **Navy**: #1c2541
-- **Navy Light**: #2d3e5f
-- **Gold**: #c9a961
-- **Gold Light**: #d4af37
-- **Cream**: #fafafa
-- **White**: #ffffff
-
-## Typography
-
-- **Headings**: Cormorant Garamond (serif)
-- **Body**: Montserrat (sans-serif)
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Performance
-
-- Optimized animations with CSS transitions
-- Debounced scroll events
-- Efficient Intersection Observer for scroll animations
-- Minimal JavaScript for fast loading
-
-## Accessibility
-
-- Semantic HTML structure
-- ARIA labels for interactive elements
-- Keyboard navigation support
-- Skip-to-content link
-- Sufficient color contrast ratios
-
-## Next Steps
-
-1. Add real photographs to the gallery section
-2. Connect social media links (Instagram, LinkedIn, TikTok)
-3. Set up contact form (if needed)
-4. Add Google Analytics or tracking (if needed)
-5. Optimize images for web delivery
-6. Set up hosting and domain
-
-## Contact Information
-
-- **Phone**: +30 6984092007
-- **Email**: mediterramf@gmail.com
-- **Location**: Artemisium Strait, North Evia, Greece
-
----
-
-© 2025 Mediterra Mussel Farm - Premium Mediterranean Mussels from Greece
+Artemision bronzes and Loutra Aidipsou photos come from Wikimedia Commons; their credits and licences are shown next to each photo on the page. Keep them. All other photos and the logo belong to Mediterra Mussel Farm.

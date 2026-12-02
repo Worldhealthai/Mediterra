@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mediterra | Mussels from the Artemisium Strait</title>
-    <meta name="description" content="Premium Mediterranean mussels grown on long-lines in the Artemisium Strait, North Evia. Wholesale supply for distributors, markets, hotels and restaurants.">
+    <title>Mediterra Mussel Farm | Mussels from the Artemisium Strait</title>
+    <meta name="description" content="A family-owned mussel farm in the Artemisium Strait, northern Evia, Greece. Mediterranean mussels grown on long-lines, in harmony with nature.">
     <meta name="theme-color" content="#05080D">
+    <link rel="canonical" href="https://mediterramf.com/">
+    <link rel="alternate" hreflang="en" href="https://mediterramf.com/">
+    <link rel="alternate" hreflang="el" href="https://mediterramf.com/el">
+    <link rel="alternate" hreflang="x-default" href="https://mediterramf.com/">
+    <meta property="og:title" content="Mediterra Mussel Farm | Mussels from the Artemisium Strait">
+    <meta property="og:description" content="A family-owned mussel farm in the Artemisium Strait, northern Evia, Greece. Mediterranean mussels grown on long-lines, in harmony with nature.">
+    <meta property="og:image" content="https://mediterramf.com/images/long-line-system.jpg">
     <link rel="icon" type="image/png" href="logo-transparent.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,87.5,400;1,87.5,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script>document.documentElement.classList.add('js');</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -18,438 +25,448 @@
 </head>
 <body>
 
-<!-- Preloader -->
-<div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-        <img src="logo-transparent.png" alt="" class="loader-logo logo-img">
-        <div class="loader-num"><span id="loaderNum">00</span></div>
-        <div class="loader-bar"><i id="loaderBar"></i></div>
-        <p class="mono">Artemisium Strait &middot; North Evia</p>
-    </div>
-</div>
-
-<!-- Cursor (pointer devices only) -->
 <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
-
-<!-- Scroll progress -->
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <!-- Navigation -->
 <header class="nav" id="nav">
-    <a href="#top" class="nav-brand" aria-label="Mediterra, back to top">
-        <img src="logo-transparent.png" alt="Mediterra" class="logo-img">
+    <a href="#top" class="nav-brand" aria-label="Mediterra, back to the top">
+        <img src="logo-transparent.png" alt="Mediterra Mussel Farm" class="logo-img">
     </a>
     <nav class="nav-links" aria-label="Main">
         <a href="#story">Story</a>
         <a href="#origin">Origin</a>
-        <a href="#descent">Method</a>
-        <a href="#harvest">Harvest</a>
-        <a href="insights.html">Insights</a>
+        <a href="#cultivation">Cultivation</a>
+        <a href="#mussels">Mussels</a>
+        <a href="#responsibility">Responsibility</a>
+        <a href="#careers">Careers</a>
     </nav>
-    <a href="#partnership" class="nav-cta magnetic">Enquire</a>
-    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
-    </button>
+    <div class="nav-lang mono"><span aria-current="true">EN</span><a href="el/" lang="el" hreflang="el">ΕΛ</a></div>
+    <a href="#contact" class="nav-cta magnetic">Partner with us</a>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 
-<!-- Fullscreen menu (mobile) -->
 <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu-links" aria-label="Mobile">
         <a href="#story">Story</a>
         <a href="#origin">Origin</a>
-        <a href="#descent">Method</a>
-        <a href="#harvest">Harvest</a>
-        <a href="#partnership">Partnership</a>
-        <a href="insights.html">Insights</a>
+        <a href="#cultivation">Cultivation</a>
+        <a href="#mussels">Mussels</a>
+        <a href="#responsibility">Responsibility</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact">Partner with us</a>
     </nav>
     <div class="menu-foot mono">
+        <a href="el/" lang="el">EN · ΕΛ</a>
         <a href="mailto:mediterramf@gmail.com">mediterramf@gmail.com</a>
         <a href="tel:+306984092007">+30 698 409 2007</a>
     </div>
 </div>
 
-<!-- Chapter rail -->
 <nav class="rail" aria-label="Chapters">
-    <a href="#top" data-target="top"><i></i><span>Surface</span></a>
+    <a href="#top" data-target="top"><i></i><span>Mediterra</span></a>
     <a href="#story" data-target="story"><i></i><span>Story</span></a>
     <a href="#origin" data-target="origin"><i></i><span>Origin</span></a>
-    <a href="#descent" data-target="descent"><i></i><span>Method</span></a>
-    <a href="#harvest" data-target="harvest"><i></i><span>Harvest</span></a>
-    <a href="#partnership" data-target="partnership"><i></i><span>Partner</span></a>
-    <a href="#contact" data-target="contact"><i></i><span>Contact</span></a>
+    <a href="#cultivation" data-target="cultivation"><i></i><span>Cultivation</span></a>
+    <a href="#mussels" data-target="mussels"><i></i><span>Mussels</span></a>
+    <a href="#responsibility" data-target="responsibility"><i></i><span>Responsibility</span></a>
+    <a href="#contact" data-target="contact"><i></i><span>Partner with us</span></a>
+    <a href="#careers" data-target="careers"><i></i><span>Careers</span></a>
 </nav>
 
 <main>
 
-<!-- ═════════ HERO ═════════ -->
-<section class="hero" id="top">
-    <div class="hero-media"><div class="hero-img"></div></div>
-    <canvas class="hero-currents" id="currents" aria-hidden="true"></canvas>
-    <div class="hero-shade"></div>
+<!-- Entrance: the logo opens like a shell, revealing the hero -->
+<section class="gate" id="top">
+    <div class="gate-stage">
+        <div class="hero">
+            <div class="hero-media"><div class="hero-img"></div></div>
+            <canvas class="hero-currents" id="currents" aria-hidden="true"></canvas>
+            <div class="hero-shade"></div>
+            <div class="hero-inner wrap">
+                <p class="eyebrow mono">Artemisium Strait · North Evia, Greece</p>
+                <h1 class="hero-title">
+                    <span class="line"><span style="--i:0">The sea is part</span></span>
+                    <span class="line"><em style="--i:1">of who we are.</em></span>
+                </h1>
+                <div class="hero-foot">
+                    <p class="hero-lede">We farm Mediterranean mussels in the waters of northern Evia, in harmony with nature.</p>
+                    <div class="hero-ctas">
+                        <a href="#contact" class="btn btn-amber magnetic">Partner with us</a>
+                        <a href="#story" class="btn btn-line magnetic">Discover our story</a>
+                    </div>
+                </div>
+            </div>
+            <dl class="hero-panel mono">
+                <div><dt>Founded</dt><dd>2022</dd></div>
+                <div><dt>Waters</dt><dd>Artemisium Strait</dd></div>
+                <div><dt>Species</dt><dd><i>Mytilus galloprovincialis</i></dd></div>
+                <div><dt>Local time</dt><dd><span class="athens-time">--:--</span></dd></div>
+            </dl>
+        </div>
 
-    <div class="hero-inner wrap">
-        <p class="eyebrow mono">Artemisium Strait, North Evia, Greece</p>
-        <h1 class="hero-title">
-            <span class="line"><span style="--i:0">Shaped by</span></span>
-            <span class="line"><em style="--i:1">the strait.</em></span>
-        </h1>
-        <div class="hero-foot">
-            <p class="hero-lede">Mediterranean mussels grown on long-lines in the Artemisium Strait. We sell wholesale to distributors, fish markets, hotels and restaurants.</p>
-            <div class="hero-ctas">
-                <a href="#partnership" class="btn btn-amber magnetic">Start an enquiry</a>
-                <a href="#descent" class="btn btn-line magnetic">Follow the journey</a>
+        <div class="pearl" aria-hidden="true"></div>
+        <div class="doors" aria-hidden="true">
+            <div class="door door-l"><div class="half"><img src="logo-transparent.png" alt=""></div></div>
+            <div class="door door-r"><div class="half"><img src="logo-transparent.png" alt=""></div></div>
+            <div class="gate-ui">
+                <p class="gate-over mono">Mediterra Mussel Farm · North Evia · Greece</p>
+                <div class="gate-bottom">
+                    <p class="gate-tag">In harmony with nature.</p>
+                    <a href="#story" class="gate-cue mono">Scroll to enter<i></i></a>
+                </div>
             </div>
         </div>
     </div>
-
-    <dl class="hero-panel mono">
-        <div><dt>Position</dt><dd>39&deg;N &middot; 23&deg;E</dd></div>
-        <div><dt>Annual yield</dt><dd>~300 t</dd></div>
-        <div><dt>To Athens</dt><dd>&lt; 24 h</dd></div>
-        <div><dt>Athens time</dt><dd><span class="athens-time">--:--</span></dd></div>
-    </dl>
 </section>
 
-<!-- ═════════ MARQUEE ═════════ -->
 <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee">
-        <span>Artemisium</span><b>&middot;</b><span class="outline">North Evia</span><b>&middot;</b><span>Long-line</span><b>&middot;</b><span class="outline">Wholesale</span><b>&middot;</b><span>Three generations</span><b>&middot;</b>
-        <span>Artemisium</span><b>&middot;</b><span class="outline">North Evia</span><b>&middot;</b><span>Long-line</span><b>&middot;</b><span class="outline">Wholesale</span><b>&middot;</b><span>Three generations</span><b>&middot;</b>
+        <span class="">Artemisium Strait</span><b>&middot;</b><span class="outline">North Evia</span><b>&middot;</b><span class=""><i>Mytilus galloprovincialis</i></span><b>&middot;</b><span class="outline">Est. 2022</span><b>&middot;</b><span class="">In harmony with nature</span><b>&middot;</b>
+        <span class="">Artemisium Strait</span><b>&middot;</b><span class="outline">North Evia</span><b>&middot;</b><span class=""><i>Mytilus galloprovincialis</i></span><b>&middot;</b><span class="outline">Est. 2022</span><b>&middot;</b><span class="">In harmony with nature</span><b>&middot;</b>
     </div>
 </div>
 
-<!-- ═════════ 01 STORY ═════════ -->
 <section class="story" id="story">
     <div class="wrap">
-        <p class="kicker mono rv">The family</p>
-        <p class="story-text" id="storyText">Our family has farmed mussels in the Artemisium Strait for three generations. The current here is strong and it never stops, so the mussels feed on whatever the sea brings past them. We let them grow slowly and we add nothing.</p>
-
+        <p class="kicker mono rv">Our story</p>
+        <h2 class="h2 story-h rv">Grown by the sea,<br><em>raised by a family.</em></h2>
+        <p class="story-text" id="storyText">Mediterra Mussel Farm is a <em>family-owned</em> aquaculture company specialising in Mediterranean mussels. We bring together practical knowledge, modern aquaculture practices and a deep connection to the <em>marine environment.</em></p>
         <div class="stats">
-            <div class="stat rv">
-                <div class="stat-v"><span class="count" data-to="300">0</span><small>t</small></div>
-                <p class="mono">Annual production</p>
+            <div class="stat rv" style="--d:0.00s"><div class="stat-v"><span>2022</span></div><p>Founded as Mediterra Mussel Farm I.K.E.</p></div>
+            <div class="stat rv" style="--d:0.08s"><div class="stat-v"><span class="count" data-to="1">0</span><small>species</small></div><p><i>Mytilus galloprovincialis</i></p></div>
+            <div class="stat rv" style="--d:0.16s"><div class="stat-v"><span class="count" data-to="0">0</span><small>feed</small></div><p>The mussels filter the sea</p></div>
+            <div class="stat rv" style="--d:0.24s"><div class="stat-v"><span class="count" data-to="100">0</span><small>m</small></div><p>Between the anchor blocks of each line</p></div>
+        </div>
+        <a href="#origin" class="link-arr rv">Where we farm <svg width="18" height="8" viewBox="0 0 18 8" fill="none" aria-hidden="true"><path d="M0 4H16M13 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+</section>
+
+<section class="essay" id="essay" aria-label="A day on the water, photo essay">
+    <div class="wrap essay-head">
+        <p class="kicker mono rv">A photo essay</p>
+        <h2 class="h2 rv">A day on<br><em>the water.</em></h2>
+        <p class="lead rv">Eight photographs from our farm in northern Evia. Keep scrolling.</p>
+    </div>
+    <div class="essay-track" id="essayTrack" style="--n:8">
+        <div class="essay-stage" id="essayStage">
+            <ol class="essay-index mono" aria-hidden="true">
+                <li><span>01</span><i></i><em>The shore</em></li>
+                <li><span>02</span><i></i><em>The bay</em></li>
+                <li><span>03</span><i></i><em>The long-lines</em></li>
+                <li><span>04</span><i></i><em>The spat</em></li>
+                <li><span>05</span><i></i><em>The ropes</em></li>
+                <li><span>06</span><i></i><em>The mussel</em></li>
+                <li><span>07</span><i></i><em>The coast</em></li>
+                <li><span>08</span><i></i><em>The farm</em></li>
+            </ol>
+            <div class="essay-slides">
+                <figure class="g-cell" data-glow="#8FD3DE">
+                    <div class="g-frame"><img class="g-img" src="images/shore.jpg" alt="First light on the rocks above the farm" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[01/08]</b><span>The shore</span><small>First light on the rocks above the farm.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="images/bay-through-trees.jpg" alt="Our floats in the bay, seen through the trees" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[02/08]</b><span>The bay</span><small>Our floats, seen through the trees.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#5B8DEF">
+                    <div class="g-frame"><img class="g-img" src="images/long-lines.jpg" alt="Rows of blue floats holding the long-lines" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[03/08]</b><span>The long-lines</span><small>Rows of floats hold the lines.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="images/spat.jpg" alt="Spat, baby mussels, densely settled on collection ropes lifted from the sea" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[04/08]</b><span>The spat</span><small>Baby mussels settled on the collection ropes.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#E9A23B">
+                    <div class="g-frame"><img class="g-img" src="images/mussel-socks.jpg" alt="Young mussels in mesh sleeves hanging in open water" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[05/08]</b><span>The ropes</span><small>Young mussels grow on in mesh sleeves, suspended in open water.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#E9A23B">
+                    <div class="g-frame"><img class="g-img" src="images/mussels.jpg" alt="Open Mediterranean mussels in a hand, fresh from the rope" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[06/08]</b><span>The mussel</span><small><i>Mytilus galloprovincialis</i>, fresh from the rope.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#8FD3DE">
+                    <div class="g-frame"><img class="g-img" src="images/coast.jpg" alt="Our work platform in the cove, seen between the rocks" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[07/08]</b><span>The coast</span><small>Our work platform in the cove.</small></figcaption>
+                </figure>
+                <figure class="g-cell" data-glow="#7FB59B">
+                    <div class="g-frame"><img class="g-img" src="images/farm-across-the-bay.jpg" alt="The farm across the bay" loading="lazy" decoding="async"></div>
+                    <figcaption class="g-overlay"><b class="mono">[08/08]</b><span>The farm</span><small>The farm across the bay.</small></figcaption>
+                </figure>
             </div>
-            <div class="stat rv" style="--d:.08s">
-                <div class="stat-v"><span class="count" data-to="24">0</span><small>h</small></div>
-                <p class="mono">Harvest to Athens</p>
+            <div class="essay-bar"><i></i></div>
+            <a href="#origin" class="skip mono">Skip the photos &darr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="origin" id="origin">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+        <p class="kicker mono rv">Our origin · Artemisium Strait</p>
+        <h2 class="h2 origin-h rv">Waters with a history.<br>These waters witnessed <em>480 BC.</em></h2>
+        <div class="origin-copy">
+            <p class="lead-lg rv" style="--d:0.00s">Between the mountains of mainland Greece and the northern coastline of Evia lies the Artemisium Strait, where nature, history and the sea come together.</p>
+            <p class="lead rv" style="--d:0.06s">These waters witnessed the naval encounters of 480 BC and concealed extraordinary works of ancient Greek art for centuries, including the God of Artemision and the famous Jockey of Artemision.</p>
+            <p class="lead rv" style="--d:0.12s">Today they are part of our everyday life. This is where our story grows.</p>
+        </div>
+
+        <div class="eras rv" id="eras">
+            <div class="eras-list">
+                <p class="eras-sub">What the sea kept, and what the earth still gives.</p>
+                <p class="mono eras-hint">Choose a moment</p>
+                <div role="tablist" aria-label="What the sea kept, and what the earth still gives.">
+                    <button class="era" role="tab" id="era-t0" aria-controls="era-p0" aria-selected="true" tabindex="0"><span class="era-y">480 BC</span><span class="era-t">Battle of Artemisium</span><span class="era-d">The naval battle of 480 BC, fought at the same time as Thermopylae. Today the strait is where our mussels grow.</span></button>
+                    <button class="era" role="tab" id="era-t1" aria-controls="era-p1" aria-selected="false" tabindex="-1"><span class="era-y">c. 460 BC</span><span class="era-t">God of Artemision</span><span class="era-d">Bronze, c. 460 BC: Zeus or Poseidon, recovered from the sea off Cape Artemision.</span></button>
+                    <button class="era" role="tab" id="era-t2" aria-controls="era-p2" aria-selected="false" tabindex="-1"><span class="era-y">1928-37</span><span class="era-t">Jockey of Artemision</span><span class="era-d">Bronze, c. 150-140 BC, from the ancient shipwreck off Cape Artemision. Recovered between 1928 and 1937, partly near Oreoi.</span></button>
+                    <button class="era" role="tab" id="era-t3" aria-controls="era-p3" aria-selected="false" tabindex="-1"><span class="era-y">Antiquity</span><span class="era-t">Loutra Aidipsou</span><span class="era-d">More than 80 thermal springs, known since antiquity and studied by Aristotle.</span></button>
+                </div>
+                <p class="mono museum">Both bronzes are in the National Archaeological Museum, Athens.</p>
             </div>
-            <div class="stat rv" style="--d:.16s">
-                <div class="stat-v"><span class="count" data-to="3">0</span><small>gen</small></div>
-                <p class="mono">Family expertise</p>
-            </div>
-            <div class="stat rv" style="--d:.24s">
-                <div class="stat-v"><span class="count" data-to="0">0</span><small>feed</small></div>
-                <p class="mono">Artificial inputs</p>
+            <div class="eras-view">
+                <figure class="era-fig is-on" role="tabpanel" id="era-p0" aria-labelledby="era-t0"><div class="era-frame"><img class="location-img" src="images/farm-across-the-bay.jpg" alt="The strait today, from our farm" loading="lazy" decoding="async"></div><figcaption class="mono"><span>The strait today, from our farm</span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p1" aria-labelledby="era-t1"><div class="era-frame"><img class="era-img" src="images/god-of-artemision.jpg" alt="God of Artemision" loading="lazy" decoding="async"></div><figcaption class="mono"><span>God of Artemision</span><span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Artemision_Bronze_-_National_Archaeological_Museum,_Athens_by_Joy_of_Museum.jpg">Joyofmuseums</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p2" aria-labelledby="era-t2"><div class="era-frame"><img class="era-img fit" src="images/jockey-of-artemision.jpg" alt="Jockey of Artemision" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Jockey of Artemision</span><span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Bronze_statue_of_a_horse_and_young_jockey_at_the_National_Archaeological_Museum_of_Athens_on_18_September_2018.jpg">George E. Koronaios</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+                <figure class="era-fig" role="tabpanel" id="era-p3" aria-labelledby="era-t3"><div class="era-frame"><img class="era-img fit" src="images/loutra-aidipsou.jpg" alt="Loutra Aidipsou thermal spring" loading="lazy" decoding="async"></div><figcaption class="mono"><span>Loutra Aidipsou thermal spring</span><span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Water_spring_in_Aidipsos_Evia_Greece.jpg">Jebulon</a> · CC0</span></figcaption></figure>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ═════════ 02 ORIGIN ═════════ -->
-<section class="origin" id="origin">
-    <div class="wrap origin-head">
-        <p class="kicker mono rv">The place</p>
-        <h2 class="h2 rv">Why we farm<br><em>in the strait.</em></h2>
-        <p class="lead rv">The Artemisium Strait runs between North Evia and the mainland. It has one of the strongest currents in this part of the Aegean, so the water around our lines is replaced all day and all night.</p>
-    </div>
-
-    <div class="wrap origin-grid">
-        <div class="origin-chart rv" id="chart" data-active="0">
-            <svg viewBox="0 0 600 460" role="img" aria-label="Stylised chart of currents flowing through the strait past the long-line arrays">
-                <defs>
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".06"/>
-                    </pattern>
-                </defs>
-                <rect width="600" height="460" fill="url(#grid)"/>
-                <g class="contours" fill="none" stroke="currentColor">
-                    <path d="M-20 90 C120 60 220 140 330 110 S520 60 640 100" stroke-opacity=".10"/>
-                    <path d="M-20 140 C120 110 230 190 340 160 S520 110 640 150" stroke-opacity=".14"/>
-                    <path d="M-20 300 C110 330 240 260 350 300 S520 350 640 310" stroke-opacity=".14"/>
-                    <path d="M-20 350 C110 380 240 310 350 350 S520 400 640 360" stroke-opacity=".10"/>
-                </g>
-                <g class="flow" fill="none" stroke-linecap="round">
-                    <path class="f f1" d="M-20 200 C120 180 240 240 360 215 S530 185 640 205"/>
-                    <path class="f f2" d="M-20 232 C130 214 250 268 370 246 S530 220 640 236"/>
-                    <path class="f f3" d="M-20 262 C120 250 250 292 370 274 S540 254 640 266"/>
-                </g>
-                <g class="lines-arr">
-                    <line x1="250" y1="196" x2="250" y2="286"/><line x1="290" y1="196" x2="290" y2="286"/>
-                    <line x1="330" y1="196" x2="330" y2="286"/><line x1="370" y1="196" x2="370" y2="286"/>
-                </g>
-                <g class="marker" transform="translate(310 241)">
-                    <circle r="34" class="pulse"/><circle r="5" class="dot"/>
-                </g>
-                <g class="labels">
-                    <text x="24" y="40">39&deg;N</text><text x="520" y="40">23&deg;E</text>
-                    <text x="24" y="190">CURRENT &rarr;</text>
-                    <text x="250" y="320">LONG-LINE ARRAYS</text>
-                    <text x="24" y="440">ARTEMISIUM STRAIT</text>
-                </g>
-            </svg>
-            <div class="chart-tabs" role="tablist" aria-label="Water conditions">
-                <button role="tab" aria-selected="true" data-tab="0">Current</button>
-                <button role="tab" aria-selected="false" data-tab="1">Oxygen</button>
-                <button role="tab" aria-selected="false" data-tab="2">Minerals</button>
-                <button role="tab" aria-selected="false" data-tab="3">Ecosystem</button>
+<section class="cultivation" id="cultivation">
+    <div class="wrap">
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Our cultivation</p>
+                <h2 class="h2 rv">No feed.<br><em>Just the sea.</em></h2>
             </div>
-            <div class="chart-panels">
-                <p class="is-on">The current renews the water around our lines around the clock. The mussels never sit in still water.</p>
-                <p>Moving water carries more dissolved oxygen, which helps mussels grow firm, full and clean.</p>
-                <p>The strait brings minerals and plankton past the lines. The mussels filter it themselves. We add nothing.</p>
-                <p>The area is stable and protected, and ropes hung in open water suit it well.</p>
-            </div>
+            <p class="lead rv">Suspended on long-lines in open water, our mussels filter naturally occurring phytoplankton, from a microscopic larva to a rope heavy with mussels.</p>
         </div>
 
-        <figure class="origin-media rv" style="--d:.1s">
-            <div class="origin-frame">
-                <img src="https://images.unsplash.com/photo-1566024287286-457247b70310?w=1400&q=80" alt="The waters of the Artemisium Strait" class="location-img" loading="lazy">
+        <figure class="diagram rv" id="diagram">
+            <div class="diagram-frame">
+                <img src="images/long-line-system.jpg" alt="Illustration of the Mediterra long-line cultivation system: surface floats, a horizontal mainline with mussel ropes hanging below, and two concrete anchor blocks on the seabed 100 metres apart" loading="lazy" decoding="async">
+                <button class="hs" style="left:25.2%;top:28.5%" data-hs="0" aria-pressed="false" aria-label="Surface floats"><i></i><span class="mono">Surface floats</span></button>
+                <button class="hs" style="left:62%;top:41.6%" data-hs="1" aria-pressed="false" aria-label="Mainline"><i></i><span class="mono">Mainline</span></button>
+                <button class="hs is-on" style="left:46.8%;top:56%" data-hs="2" aria-pressed="true" aria-label="Mussel ropes"><i></i><span class="mono">Mussel ropes</span></button>
+                <button class="hs" style="left:10.3%;top:77%" data-hs="3" aria-pressed="false" aria-label="Anchor blocks"><i></i><span class="mono">Anchor blocks</span></button>
             </div>
-            <figcaption class="mono"><span>Fig. 01</span> The water, North Evia</figcaption>
+            <figcaption class="diagram-cap">
+                <p class="mono"><span>The long-line system</span><span class="dim">Tap the points on the diagram</span></p>
+                <div class="hs-panel" aria-live="polite">
+                    <p class=""><b>Surface floats</b>Floats along the surface hold the line up.</p>
+                    <p class=""><b>Mainline</b>A horizontal line runs between the floats, just below the surface.</p>
+                    <p class="is-on"><b>Mussel ropes</b>Ropes of mussels hang from the mainline in open water, where they feed by filtering the sea.</p>
+                    <p class=""><b>Anchor blocks</b>Two concrete blocks on the seabed, 100 m apart, hold the system in place.</p>
+                </div>
+            </figcaption>
         </figure>
     </div>
-</section>
 
-<!-- ═════════ 03 DESCENT (pinned) ═════════ -->
-<section class="descent" id="descent">
-    <div class="wrap descent-head">
-        <p class="kicker mono rv">How we farm</p>
-        <h2 class="h2 rv">From the water<br><em>to your door.</em></h2>
+    <div class="wrap journey-head">
+        <p class="kicker mono rv">The journey · eight stages</p>
+        <h2 class="h2 rv">From a larva<br><em>to a full rope.</em></h2>
     </div>
-
-    <div class="descent-track" id="descentTrack">
+    <div class="descent-track" id="descentTrack" style="--n:8">
         <div class="descent-sticky">
             <div class="wrap descent-grid">
-
                 <div class="descent-visual">
-                    <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1200&q=80" alt="Mussel cultivation in the strait" class="method-img" loading="lazy">
+                    <img src="images/mussel-socks.jpg" alt="Mussel ropes hanging in the water at the farm" class="method-img" loading="lazy" decoding="async">
                     <div class="descent-tint"></div>
                     <svg class="rope" viewBox="0 0 120 520" aria-hidden="true">
                         <line x1="60" y1="0" x2="60" y2="520" class="rope-line"/>
-                        <line x1="60" y1="0" x2="60" y2="520" class="rope-fill" id="ropeFill"/>
+                        <line x1="60" y1="0" x2="60" y2="520" class="rope-fill"/>
                         <g class="clusters" id="clusters"></g>
                     </svg>
-                    <div class="descent-meter mono"><span id="stageNum">01</span><i>/ 04</i></div>
+                    <div class="descent-meter mono"><span id="stageNum">01</span><i>/ 08</i></div>
                     <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
-
-                <div class="descent-steps">
-                    <article class="dstep is-on">
-                        <p class="mono">Stage 01</p>
-                        <h3>Long-line cultivation</h3>
-                        <p>Young mussels grow on ropes hung in open water. They feed by filtering the sea, so there is no artificial feed.</p>
-                    </article>
-                    <article class="dstep">
-                        <p class="mono">Stage 02</p>
-                        <h3>Daily checks</h3>
-                        <p>We check the water every day: temperature, salinity and oxygen.</p>
-                    </article>
-                    <article class="dstep">
-                        <p class="mono">Stage 03</p>
-                        <h3>Selective harvest</h3>
-                        <p>We lift the lines when the mussels are mature and check each batch for size, cleanliness and shell condition.</p>
-                    </article>
-                    <article class="dstep">
-                        <p class="mono">Stage 04</p>
-                        <h3>Dispatch</h3>
-                        <p>Cleaned, packed and in Athens within 24 hours, kept cold the whole way.</p>
-                    </article>
-                </div>
-
+                <ol class="descent-steps">
+                    <li class="dstep is-on"><p class="mono">Stage 01</p><h3>Natural reproduction</h3><p>Adult mussels release eggs and sperm into seawater; fertilisation occurs naturally.</p></li>
+                    <li class="dstep"><p class="mono">Stage 02</p><h3>Larval development</h3><p>Microscopic larvae develop and drift in the water column before settlement.</p></li>
+                    <li class="dstep"><p class="mono">Stage 03</p><h3>Natural seed collection</h3><p>Juvenile mussels settle on collection ropes and attach using byssal threads.</p></li>
+                    <li class="dstep"><p class="mono">Stage 04</p><h3>Preparation and selection</h3><p>Juveniles are collected, separated and prepared for cultivation.</p></li>
+                    <li class="dstep"><p class="mono">Stage 05</p><h3>Stocking</h3><p>Mussels are placed into cultivation structures for continued growth.</p></li>
+                    <li class="dstep"><p class="mono">Stage 06</p><h3>Natural growth</h3><p>Mussels filter naturally occurring phytoplankton and suspended organic particles; no formulated feed is required.</p></li>
+                    <li class="dstep"><p class="mono">Stage 07</p><h3>Monitoring and maintenance</h3><p>Growth, condition, density and equipment are monitored.</p></li>
+                    <li class="dstep"><p class="mono">Stage 08</p><h3>Harvesting</h3><p>Marketable mussels are harvested and prepared for the appropriate supply chain.</p></li>
+                </ol>
             </div>
-            <div class="descent-bar wrap"><i id="descentBar"></i></div>
+            <div class="descent-bar wrap"><i></i></div>
+            <a href="#mussels" class="skip mono">Skip the stages &darr;</a>
         </div>
     </div>
 </section>
 
-<!-- ═════════ 04 HARVEST (draggable reel) ═════════ -->
-<section class="harvest" id="harvest">
-    <div class="wrap harvest-head">
-        <div>
-            <p class="kicker mono rv">The farm</p>
-            <h2 class="h2 rv">Out on<br><em>the water.</em></h2>
-        </div>
-        <p class="mono harvest-hint rv"><span id="reelCount">01</span> / 06 &nbsp;&middot;&nbsp; Drag or use the arrows</p>
-    </div>
+<section class="mussels" id="mussels">
+    <div class="wrap mussels-grid">
+        <figure class="mussels-photo rv">
+            <img src="images/mussels.jpg" alt="Open Mediterranean mussels held in a hand above the sea" loading="lazy" decoding="async">
+        </figure>
+        <div class="mussels-copy">
+            <p class="kicker mono rv">Our mussels</p>
+            <h2 class="h2 rv">One species.<br><em>The Mediterranean mussel.</em></h2>
+            <p class="species rv"><i>Mytilus galloprovincialis</i></p>
+            <p class="lead rv">Naturally cultivated in the waters of Greece, our mussels grow through the natural processes of the marine ecosystem.</p>
+            <ul class="tags rv"><li>Greece</li><li>Marine aquaculture</li><li>Suspended long-line</li><li>Live mussels</li></ul>
 
-    <div class="reel" id="reel" data-cursor="Drag" tabindex="0" aria-label="Gallery, scroll sideways">
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1000&q=80" alt="The Artemisium Strait at dusk" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>01</b><span>Artemisium Strait</span></figcaption>
-        </figure>
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000&q=80" alt="Dark Aegean water" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>02</b><span>Aegean Waters</span></figcaption>
-        </figure>
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1513553404607-988bf2703777?w=1000&q=80" alt="Waves breaking off North Evia" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>03</b><span>North Evia</span></figcaption>
-        </figure>
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1439405326854-014607f694d7?w=1000&q=80" alt="Open sea at sunset" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>04</b><span>Open Sea</span></figcaption>
-        </figure>
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1000&q=80" alt="Aerial view of the shoreline" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>05</b><span>The Shoreline</span></figcaption>
-        </figure>
-        <figure class="g-cell">
-            <div class="g-frame"><img class="g-img" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1000&q=80" alt="A boat on the water at night" loading="lazy" draggable="false"></div>
-            <figcaption class="g-overlay mono"><b>06</b><span>Night on the Water</span></figcaption>
-        </figure>
-    </div>
-
-    <div class="wrap reel-foot">
-        <div class="reel-progress"><i id="reelBar"></i></div>
-        <div class="reel-btns">
-            <button class="round magnetic" id="reelPrev" aria-label="Previous image">&larr;</button>
-            <button class="round magnetic" id="reelNext" aria-label="Next image">&rarr;</button>
+            <div class="cal rv" id="cal">
+                <div class="cal-head"><h3>Harvest season</h3><span class="mono">May to October, possibly November</span></div>
+                <div class="cal-months" role="list">
+                    <button class="cal-m" role="listitem" data-s="out" data-m="0" aria-label="January">J</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="1" aria-label="February">F</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="2" aria-label="March">M</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="3" aria-label="April">A</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="4" aria-label="May">M</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="5" aria-label="June">J</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="6" aria-label="July">J</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="7" aria-label="August">A</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="8" aria-label="September">S</button>
+                    <button class="cal-m" role="listitem" data-s="in" data-m="9" aria-label="October">O</button>
+                    <button class="cal-m" role="listitem" data-s="maybe" data-m="10" aria-label="November">N</button>
+                    <button class="cal-m" role="listitem" data-s="out" data-m="11" aria-label="December">D</button>
+                </div>
+                <p class="cal-info" id="calInfo" aria-live="polite">Depends on natural growing conditions.</p>
+                <a href="#contact" class="link-arr">Ask about supply <svg width="18" height="8" viewBox="0 0 18 8" fill="none" aria-hidden="true"><path d="M0 4H16M13 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- ═════════ 05 PARTNERSHIP ═════════ -->
-<section class="partner" id="partnership">
-    <div class="wrap partner-head">
-        <p class="kicker mono rv">Partnership</p>
-        <h2 class="h2 rv">Wholesale supply<br><em>you can plan around.</em></h2>
-        <p class="lead rv">We supply distributors, fish markets, hotels and restaurants in Greece and abroad. We prefer long-term arrangements, so we plan volumes with you ahead of each season.</p>
-    </div>
-
-    <div class="wrap pillars rv">
-        <button class="pillar is-open" type="button">
-            
-            <h3>Consistent volume</h3>
-            <p>Around 300 tonnes a year. We plan supply by season and share our forecasts with you.</p>
-        </button>
-        <button class="pillar" type="button">
-            
-            <h3>Quality standards</h3>
-            <p>Every batch is checked for size, shell condition and freshness before it ships.</p>
-        </button>
-        <button class="pillar" type="button">
-            
-            <h3>Direct access</h3>
-            <p>You deal with the family that farms the mussels. There are no agents in between.</p>
-        </button>
-        <button class="pillar" type="button">
-            
-            <h3>Sustainable origin</h3>
-            <p>Mussels need no feed and filter the water they grow in, which makes them one of the lighter ways to farm protein.</p>
-        </button>
-    </div>
-
-    <!-- Enquiry composer -->
-    <div class="wrap composer rv" id="composer">
-        <form class="composer-form" id="composerForm" novalidate>
-            <div class="cf-head">
-                <p class="kicker mono">Build your brief</p>
-                <h3>Tell us what you need.<br><em>We reply within a day.</em></h3>
-            </div>
-
-            <fieldset>
-                <legend class="mono">01 &nbsp; You are</legend>
-                <div class="chips" data-name="type">
-                    <label><input type="radio" name="type" value="Distributor" checked><span>Distributor</span></label>
-                    <label><input type="radio" name="type" value="Seafood market"><span>Seafood market</span></label>
-                    <label><input type="radio" name="type" value="Hotel"><span>Hotel</span></label>
-                    <label><input type="radio" name="type" value="Restaurant"><span>Restaurant</span></label>
-                    <label><input type="radio" name="type" value="Other"><span>Other</span></label>
-                </div>
-            </fieldset>
-
-            <fieldset>
-                <legend class="mono">02 &nbsp; Weekly volume &nbsp;<output id="volOut">500 kg</output></legend>
-                <input type="range" id="vol" name="volume" min="50" max="5000" step="50" value="500" aria-label="Weekly volume in kilograms">
-                <div class="range-scale mono"><span>50 kg</span><span>5 t</span></div>
-            </fieldset>
-
-            <fieldset>
-                <legend class="mono">03 &nbsp; Delivery to</legend>
-                <div class="chips" data-name="region">
-                    <label><input type="radio" name="region" value="Athens" checked><span>Athens</span></label>
-                    <label><input type="radio" name="region" value="Mainland Greece"><span>Mainland Greece</span></label>
-                    <label><input type="radio" name="region" value="Greek islands"><span>Greek islands</span></label>
-                    <label><input type="radio" name="region" value="EU export"><span>EU export</span></label>
-                </div>
-            </fieldset>
-
-            <fieldset>
-                <legend class="mono">04 &nbsp; Starting</legend>
-                <div class="chips" data-name="start">
-                    <label><input type="radio" name="start" value="As soon as possible" checked><span>As soon as possible</span></label>
-                    <label><input type="radio" name="start" value="This season"><span>This season</span></label>
-                    <label><input type="radio" name="start" value="Next season"><span>Next season</span></label>
-                </div>
-            </fieldset>
-
-            <fieldset class="cf-fields">
-                <legend class="mono">05 &nbsp; About you <i>(optional)</i></legend>
-                <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
-                <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization"></label>
-                <label class="field field-wide"><span>Anything else</span><textarea name="notes" rows="2"></textarea></label>
-            </fieldset>
-        </form>
-
-        <aside class="brief" aria-live="polite">
-            <div class="brief-card">
-                <p class="mono brief-top"><span>Wholesale brief</span><span class="brief-date" id="briefDate"></span></p>
-                <dl class="brief-list mono" id="briefList"></dl>
-                <div class="brief-actions">
-                    <a class="btn btn-amber magnetic" id="briefMail" href="mailto:mediterramf@gmail.com">Send by email</a>
-                    <button class="btn btn-line" type="button" id="briefCopy">Copy brief</button>
-                </div>
-                <p class="brief-note">Opens your email app with the brief filled in. Nothing is sent until you press send.</p>
-            </div>
-        </aside>
-    </div>
-</section>
-
-<!-- ═════════ 06 CONTACT ═════════ -->
-<section class="contact" id="contact">
+<section class="responsibility" id="responsibility">
     <div class="wrap">
-        <p class="kicker mono rv">Contact</p>
-        <h2 class="contact-title rv">Let&rsquo;s <em>talk.</em></h2>
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Responsibility</p>
+                <h2 class="h2 rv">Our responsibility<br><em>begins with the sea.</em></h2>
+            </div>
+            <p class="lead rv">The sea is not simply where we work. It is the environment that makes our work possible. Living in harmony with nature is an everyday practice.</p>
+        </div>
+        <div class="pillars rv">
+            <button class="pillar is-open" type="button"><span class="mono">&#9679; The sea</span><h3>Respect</h3><p>For the marine environment and its natural growing conditions.</p></button>
+            <button class="pillar" type="button"><span class="mono">&#9679; The product</span><h3>Care</h3><p>Careful cultivation, responsible handling and traceability.</p></button>
+            <button class="pillar" type="button"><span class="mono">&#9679; The people</span><h3>Family</h3><p>Family knowledge, dedication and responsible business relationships.</p></button>
+        </div>
+    </div>
+</section>
+
+<section class="partner" id="contact">
+    <div class="wrap">
+        <div class="split-head">
+            <div>
+                <p class="kicker mono rv">Partnerships</p>
+                <h2 class="h2 rv">Let&rsquo;s grow<br><em>together.</em></h2>
+            </div>
+            <p class="lead rv">We work with approved dispatch and processing centres, seafood wholesalers, importers, exporters and distributors. Retailers, restaurants and hotels are supplied through approved arrangements.</p>
+        </div>
+
+        <div class="composer rv">
+            <form class="form" id="partnerForm" data-form="partnership" novalidate>
+                <div class="field-row">
+                    <label class="field"><span>Company name <i aria-hidden="true">*</i></span><input name="company" type="text" required autocomplete="organization"><em class="err" aria-live="polite"></em></label>
+                    <label class="field"><span>Country</span><input name="country" type="text" autocomplete="country-name"></label>
+                </div>
+                <label class="field"><span>Business email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
+                <fieldset>
+                    <legend class="mono">Business type</legend>
+                    <div class="chips">
+                        <label><input type="radio" name="business_type" value="Wholesaler" checked><span>Wholesaler</span></label>
+                        <label><input type="radio" name="business_type" value="Importer"><span>Importer</span></label>
+                        <label><input type="radio" name="business_type" value="Dispatch centre"><span>Dispatch centre</span></label>
+                        <label><input type="radio" name="business_type" value="Processor"><span>Processor</span></label>
+                        <label><input type="radio" name="business_type" value="Retailer"><span>Retailer</span></label>
+                        <label><input type="radio" name="business_type" value="Hospitality"><span>Hospitality</span></label>
+                        <label><input type="radio" name="business_type" value="Other"><span>Other</span></label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="mono">Estimated weekly volume &nbsp;<output id="volOut">500 kg</output></legend>
+                    <input type="range" id="vol" name="weekly_volume_kg" min="50" max="5000" step="50" value="500" aria-label="Estimated weekly volume">
+                    <div class="range-scale mono"><span>50 kg</span><span>5,000 kg</span></div>
+                </fieldset>
+                <label class="field"><span>Additional requirements</span><textarea name="requirements" rows="3" placeholder="Delivery location, specifications, partnership needs"></textarea></label>
+                <label class="check"><input name="consent" type="checkbox" required><span>I agree to the processing of my details to answer this enquiry.</span><em class="err" aria-live="polite"></em></label>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-amber magnetic">Send enquiry</button>
+                    <p class="form-note">This opens your email app with everything filled in. Nothing is sent until you press send.</p>
+                </div>
+            </form>
+
+            <aside class="brief" aria-live="polite">
+                <div class="brief-card">
+                    <p class="mono brief-top"><span>Your enquiry</span><span class="brief-date" id="briefDate"></span></p>
+                    <dl class="brief-list mono" id="briefList"></dl>
+                </div>
+            </aside>
+        </div>
 
         <div class="contact-rows">
-            <div class="crow rv">
-                <span class="mono">Email</span>
-                <a href="mailto:mediterramf@gmail.com" class="crow-v">mediterramf@gmail.com</a>
-                <button class="copy mono" type="button" data-copy="mediterramf@gmail.com">Copy</button>
-            </div>
-            <div class="crow rv" style="--d:.06s">
-                <span class="mono">Telephone</span>
-                <a href="tel:+306984092007" class="crow-v">+30 698 409 2007</a>
-                <button class="copy mono" type="button" data-copy="+306984092007">Copy</button>
-            </div>
-            <div class="crow rv" style="--d:.12s">
-                <span class="mono">Farm</span>
-                <span class="crow-v">Artemisium Strait, North Evia, Greece</span>
-                <span class="mono crow-aside">Local time <b class="athens-time">--:--</b></span>
-            </div>
+            <div class="crow rv" style="--d:0.00s"><span class="mono">Email</span><a href="mailto:mediterramf@gmail.com" class="crow-v">mediterramf@gmail.com</a><button class="copy mono" type="button" data-copy="mediterramf@gmail.com">Copy</button></div>
+            <div class="crow rv" style="--d:0.06s"><span class="mono">Telephone</span><a href="tel:+306984092007" class="crow-v">+30 698 409 2007</a><button class="copy mono" type="button" data-copy="+306984092007">Copy</button></div>
+            <div class="crow rv" style="--d:.12s"><span class="mono">Farm</span><span class="crow-v">Artemisium Strait, North Evia</span><span class="mono crow-aside">Local time <b class="athens-time">--:--</b></span></div>
         </div>
+    </div>
+</section>
+
+<section class="careers" id="careers">
+    <div class="wrap careers-grid">
+        <div class="careers-copy">
+            <p class="kicker mono rv">Work with us</p>
+            <h2 class="h2 rv">Join us<br><em>on the water.</em></h2>
+            <p class="lead rv">We are always glad to hear from people who love the sea and want to work with it. Send us your CV and a few words about yourself. We keep open applications on file and will get in touch when a suitable position opens.</p>
+            <figure class="careers-photo rv"><img src="images/coast.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+        <form class="form form-card rv" id="careersForm" data-form="careers" novalidate>
+            <div class="field-row">
+                <label class="field"><span>Full name <i aria-hidden="true">*</i></span><input name="full_name" type="text" required autocomplete="name"><em class="err" aria-live="polite"></em></label>
+                <label class="field"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
+            </div>
+            <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <fieldset>
+                <legend class="mono">What kind of work interests you?</legend>
+                <div class="chips">
+                    <label><input type="radio" name="interest" value="Farm and sea work" checked><span>Farm and sea work</span></label>
+                    <label><input type="radio" name="interest" value="Seasonal work (May to October)"><span>Seasonal work (May to October)</span></label>
+                    <label><input type="radio" name="interest" value="Office and sales"><span>Office and sales</span></label>
+                    <label><input type="radio" name="interest" value="Other"><span>Other</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>A few words about you</span><textarea name="about" rows="3"></textarea></label>
+            <div class="cv-note"><span class="mono">Your CV</span><p>Attach it (PDF or Word, up to 5 MB) to the email that opens.</p></div>
+            <!-- When Supabase is set up, replace the note above with: <input name="cv" type="file" accept=".pdf,.doc,.docx"> (see README "forms") -->
+            <label class="check"><input name="consent" type="checkbox" required><span>I agree that Mediterra Mussel Farm may keep my CV and details to consider me for current and future positions.</span><em class="err" aria-live="polite"></em></label>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-amber magnetic">Send application</button>
+                <p class="form-note">This opens your email app with everything filled in. Nothing is sent until you press send.</p>
+            </div>
+        </form>
     </div>
 </section>
 
 </main>
 
-<!-- Footer -->
 <footer class="footer">
     <div class="wrap footer-top">
         <div class="footer-brand">
-            <img src="logo-transparent.png" alt="Mediterra" class="footer-logo logo-img">
-            <p>Mussels from the Artemisium Strait,<br>North Evia, Greece.</p>
+            <img src="logo-transparent.png" alt="Mediterra Mussel Farm" class="footer-logo">
         </div>
         <nav class="footer-nav mono" aria-label="Footer">
-            <a href="#story">Story</a><a href="#origin">Origin</a><a href="#descent">Method</a>
-            <a href="#harvest">Harvest</a><a href="#partnership">Partnership</a><a href="insights.html">Insights</a>
+            <a href="#story">Story</a>
+            <a href="#origin">Origin</a>
+            <a href="#cultivation">Cultivation</a>
+            <a href="#mussels">Mussels</a>
+            <a href="#responsibility">Responsibility</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact">Partner with us</a>
+            <a href="insights.html">Insights</a>
+            <a href="el/" lang="el">ΕΛ</a>
         </nav>
-        <a href="#top" class="to-top mono magnetic">Back to surface &uarr;</a>
+        <a href="#top" class="to-top mono magnetic">Back to the surface &uarr;</a>
     </div>
-    <div class="footer-word" aria-hidden="true">Mediterra</div>
+    <p class="footer-word">In harmony<br><em>with nature.</em></p>
     <div class="wrap footer-base mono">
-        <span>&copy; 2026 Mediterra Mussel Farm, Greece</span>
-        <span>Artemisium Strait &middot; North Evia</span>
+        <span>MEDITERRA MUSSEL FARM I.K.E. · Chalkida, Greece</span>
+        <span>&copy; 2026</span>
     </div>
 </footer>
 

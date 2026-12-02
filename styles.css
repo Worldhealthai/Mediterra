@@ -331,8 +331,13 @@ body.is-locked { overflow: hidden; }
 .mussels-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .mussels-photo:hover img { transform: scale(1.04); }
 .species { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.9rem); color: var(--cyan); margin: 1rem 0 1.6rem; }
-.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
-.tags li { padding: .45rem .9rem; border: 1px solid rgba(238,241,243,.25); border-radius: 999px; font-size: .88rem; color: var(--text); }
+.nutri { margin-top: 1.8rem; }
+.nutri-t { color: var(--cyan); margin-bottom: .9rem; }
+.nutri dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.nutri dl > div { padding: .9rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nutri dt { font-size: .8rem; color: var(--text-3); margin-bottom: .2rem; }
+.nutri dd { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--text); }
+.nutri-note { margin-top: .7rem; font-size: .78rem; color: var(--text-3); }
 .cal { margin-top: 2.6rem; padding: 1.6rem; border: 1px solid rgba(238,241,243,.14); border-radius: 14px; background: rgba(238,241,243,.06); }
 .cal-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
 .cal-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }

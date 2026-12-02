@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mediterra Mussel Farm | Μύδια από τον Πορθμό του Αρτεμισίου</title>
     <meta name="description" content="Οικογενειακή μυδοκαλλιέργεια στον Πορθμό του Αρτεμισίου, στη Βόρεια Εύβοια. Μεσογειακά μύδια σε πλωτές γραμμές, σε αρμονία με τη φύση.">
-    <meta name="theme-color" content="#05080D">
+    <meta name="theme-color" content="#062443">
     <link rel="canonical" href="https://mediterramf.com/el">
     <link rel="alternate" hreflang="en" href="https://mediterramf.com/">
     <link rel="alternate" hreflang="el" href="https://mediterramf.com/el">
     <link rel="alternate" hreflang="x-default" href="https://mediterramf.com/">
     <meta property="og:title" content="Mediterra Mussel Farm | Μύδια από τον Πορθμό του Αρτεμισίου">
     <meta property="og:description" content="Οικογενειακή μυδοκαλλιέργεια στον Πορθμό του Αρτεμισίου, στη Βόρεια Εύβοια. Μεσογειακά μύδια σε πλωτές γραμμές, σε αρμονία με τη φύση.">
-    <meta property="og:image" content="https://mediterramf.com/images/long-line-system.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mediterra Mussel Farm">
+    <meta property="og:url" content="https://mediterramf.com/el">
+    <meta property="og:locale" content="el_GR">
+    <meta property="og:image" content="https://mediterramf.com/images/farm-across-the-bay.jpg">
+    <meta property="og:image:alt" content="Σημαδούρες της μυδοκαλλιέργειας στον Πορθμό του Αρτεμισίου, Βόρεια Εύβοια">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="../images/farm-across-the-bay.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://mediterramf.com/#org", "name": "Mediterra Mussel Farm", "legalName": "MEDITERRA MUSSEL FARM I.K.E.", "url": "https://mediterramf.com/", "logo": "https://mediterramf.com/logo-transparent.png", "image": "https://mediterramf.com/images/farm-across-the-bay.jpg", "description": "Οικογενειακή μυδοκαλλιέργεια στον Πορθμό του Αρτεμισίου, στη Βόρεια Εύβοια. Μεσογειακά μύδια σε πλωτές γραμμές, σε αρμονία με τη φύση.", "foundingDate": "2022", "email": "mediterramf@gmail.com", "telephone": "+30 698 409 2007", "address": {"@type": "PostalAddress", "addressLocality": "Chalkida", "addressRegion": "Evia", "addressCountry": "GR"}, "areaServed": ["GR", "EU"], "knowsAbout": ["Mediterranean mussels", "Mytilus galloprovincialis", "Long-line mussel farming", "Wholesale seafood"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "mediterramf@gmail.com", "telephone": "+30 698 409 2007", "availableLanguage": ["English", "Greek"]}}</script>
     <link rel="icon" type="image/png" href="../logo-transparent.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,6 +311,7 @@
 
         <div class="composer rv">
             <form class="form" id="partnerForm" data-form="partnership" novalidate>
+                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="field-row">
                     <label class="field"><span>Επωνυμία εταιρείας <i aria-hidden="true">*</i></span><input name="company" type="text" required autocomplete="organization"><em class="err" aria-live="polite"></em></label>
                     <label class="field"><span>Χώρα</span><input name="country" type="text" autocomplete="country-name"></label>
@@ -328,7 +337,7 @@
                 <label class="field"><span>Επιπλέον απαιτήσεις</span><textarea name="requirements" rows="3" placeholder="Τόπος παράδοσης, προδιαγραφές, ανάγκες συνεργασίας"></textarea></label>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-amber">Αποστολή αιτήματος</button>
-                    <p class="form-note">Ανοίγει το πρόγραμμα email σας με όλα συμπληρωμένα. Τίποτα δεν αποστέλλεται μέχρι να πατήσετε αποστολή.</p>
+                    <p class="form-note">Απαντάμε μέσα σε μία εργάσιμη ημέρα.</p>
                 </div>
             </form>
 
@@ -357,6 +366,7 @@
             <figure class="careers-photo rv"><img class="method-img" src="../images/coast.jpg" alt="" loading="lazy" decoding="async"></figure>
         </div>
         <form class="form form-card rv" id="careersForm" data-form="careers" novalidate>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field-row">
                 <label class="field"><span>Ονοματεπώνυμο <i aria-hidden="true">*</i></span><input name="full_name" type="text" required autocomplete="name"><em class="err" aria-live="polite"></em></label>
                 <label class="field"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
@@ -372,12 +382,11 @@
                 </div>
             </fieldset>
             <label class="field"><span>Λίγα λόγια για εσάς</span><textarea name="about" rows="3"></textarea></label>
-            <div class="cv-note"><span class="mono">Το βιογραφικό σας</span><p>Επισυνάψτε το (PDF ή Word, έως 5 MB) στο email που θα ανοίξει.</p></div>
-            <!-- When Supabase is set up, replace the note above with: <input name="cv" type="file" accept=".pdf,.doc,.docx"> (see README "forms") -->
+            <label class="field cv-field"><span>Το βιογραφικό σας</span><input name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><small>PDF ή Word, έως 5 MB. Προαιρετικό.</small><em class="err" aria-live="polite"></em></label>
             <label class="check"><input name="consent" type="checkbox" required><span>Συμφωνώ να διατηρήσει η Mediterra Mussel Farm το βιογραφικό και τα στοιχεία μου, ώστε να εξεταστώ για τρέχουσες και μελλοντικές θέσεις.</span><em class="err" aria-live="polite"></em></label>
             <div class="form-actions">
                 <button type="submit" class="btn btn-amber">Αποστολή αίτησης</button>
-                <p class="form-note">Ανοίγει το πρόγραμμα email σας με όλα συμπληρωμένα. Τίποτα δεν αποστέλλεται μέχρι να πατήσετε αποστολή.</p>
+                <p class="form-note">Απαντάμε μέσα σε μία εργάσιμη ημέρα.</p>
             </div>
         </form>
     </div>

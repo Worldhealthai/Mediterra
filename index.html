@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mediterra Mussel Farm | Mussels from the Artemisium Strait</title>
     <meta name="description" content="A family-owned mussel farm in the Artemisium Strait, northern Evia, Greece. Mediterranean mussels grown on long-lines, in harmony with nature.">
-    <meta name="theme-color" content="#05080D">
+    <meta name="theme-color" content="#062443">
     <link rel="canonical" href="https://mediterramf.com/">
     <link rel="alternate" hreflang="en" href="https://mediterramf.com/">
     <link rel="alternate" hreflang="el" href="https://mediterramf.com/el">
     <link rel="alternate" hreflang="x-default" href="https://mediterramf.com/">
     <meta property="og:title" content="Mediterra Mussel Farm | Mussels from the Artemisium Strait">
     <meta property="og:description" content="A family-owned mussel farm in the Artemisium Strait, northern Evia, Greece. Mediterranean mussels grown on long-lines, in harmony with nature.">
-    <meta property="og:image" content="https://mediterramf.com/images/long-line-system.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mediterra Mussel Farm">
+    <meta property="og:url" content="https://mediterramf.com/">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:image" content="https://mediterramf.com/images/farm-across-the-bay.jpg">
+    <meta property="og:image:alt" content="Mussel farm floats in the Artemisium Strait, North Evia">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="images/farm-across-the-bay.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://mediterramf.com/#org", "name": "Mediterra Mussel Farm", "legalName": "MEDITERRA MUSSEL FARM I.K.E.", "url": "https://mediterramf.com/", "logo": "https://mediterramf.com/logo-transparent.png", "image": "https://mediterramf.com/images/farm-across-the-bay.jpg", "description": "A family-owned mussel farm in the Artemisium Strait, northern Evia, Greece. Mediterranean mussels grown on long-lines, in harmony with nature.", "foundingDate": "2022", "email": "mediterramf@gmail.com", "telephone": "+30 698 409 2007", "address": {"@type": "PostalAddress", "addressLocality": "Chalkida", "addressRegion": "Evia", "addressCountry": "GR"}, "areaServed": ["GR", "EU"], "knowsAbout": ["Mediterranean mussels", "Mytilus galloprovincialis", "Long-line mussel farming", "Wholesale seafood"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "mediterramf@gmail.com", "telephone": "+30 698 409 2007", "availableLanguage": ["English", "Greek"]}}</script>
     <link rel="icon" type="image/png" href="logo-transparent.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,6 +311,7 @@
 
         <div class="composer rv">
             <form class="form" id="partnerForm" data-form="partnership" novalidate>
+                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="field-row">
                     <label class="field"><span>Company name <i aria-hidden="true">*</i></span><input name="company" type="text" required autocomplete="organization"><em class="err" aria-live="polite"></em></label>
                     <label class="field"><span>Country</span><input name="country" type="text" autocomplete="country-name"></label>
@@ -328,7 +337,7 @@
                 <label class="field"><span>Additional requirements</span><textarea name="requirements" rows="3" placeholder="Delivery location, specifications, partnership needs"></textarea></label>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-amber">Send enquiry</button>
-                    <p class="form-note">This opens your email app with everything filled in. Nothing is sent until you press send.</p>
+                    <p class="form-note">We reply within one working day.</p>
                 </div>
             </form>
 
@@ -357,6 +366,7 @@
             <figure class="careers-photo rv"><img class="method-img" src="images/coast.jpg" alt="" loading="lazy" decoding="async"></figure>
         </div>
         <form class="form form-card rv" id="careersForm" data-form="careers" novalidate>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field-row">
                 <label class="field"><span>Full name <i aria-hidden="true">*</i></span><input name="full_name" type="text" required autocomplete="name"><em class="err" aria-live="polite"></em></label>
                 <label class="field"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" required autocomplete="email"><em class="err" aria-live="polite"></em></label>
@@ -372,12 +382,11 @@
                 </div>
             </fieldset>
             <label class="field"><span>A few words about you</span><textarea name="about" rows="3"></textarea></label>
-            <div class="cv-note"><span class="mono">Your CV</span><p>Attach it (PDF or Word, up to 5 MB) to the email that opens.</p></div>
-            <!-- When Supabase is set up, replace the note above with: <input name="cv" type="file" accept=".pdf,.doc,.docx"> (see README "forms") -->
+            <label class="field cv-field"><span>Your CV</span><input name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><small>PDF or Word, up to 5 MB. Optional.</small><em class="err" aria-live="polite"></em></label>
             <label class="check"><input name="consent" type="checkbox" required><span>I agree that Mediterra Mussel Farm may keep my CV and details to consider me for current and future positions.</span><em class="err" aria-live="polite"></em></label>
             <div class="form-actions">
                 <button type="submit" class="btn btn-amber">Send application</button>
-                <p class="form-note">This opens your email app with everything filled in. Nothing is sent until you press send.</p>
+                <p class="form-note">We reply within one working day.</p>
             </div>
         </form>
     </div>
